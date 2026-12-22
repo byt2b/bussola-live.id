@@ -1628,14 +1628,18 @@ async function verifyAllowedUser(client) {
             } else if (session && session.user) {
               const isAllowed = await verifyAllowedUser(sb);
               if (!isAllowed) {
-                await sb.auth.signOut();
-                activeUser = null;
-                state = defaultState();
-                setSyncBadge("Access Denied");
-                alert("This Google Account Isn't Registered As An Active Buyer. Activation first!");
-                document.getElementById("authScreen")?.classList.remove("hidden");
-                return;
-                }
+          try {
+            await sb.auth.signOut({ scope: "local" });
+          } catch (_) {}
+          activeUser = null;
+          state = defaultState();
+          setSyncBadge("Access Denied");
+          history.replaceState(null, "", location.pathname + location.search);
+          const authScreen = document.getElementById("authScreen");
+          if (authScreen) authScreen.classList.remove("hidden");
+          alert("This Google Account Isn't Registered As An Active Buyer. Activation First!");
+          return;
+        }                }
               const prevUid = activeUser ? activeUser.id : null;
               activeUser = session.user;
               if ((event === "SIGNED_IN" || event === "INITIAL_SESSION") && (!prevUid || prevUid !== session.user.id)) {
