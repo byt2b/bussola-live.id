@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#8d9e7e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>Bussola — Financial Planner</title>
+  <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -154,6 +158,38 @@
       font-weight: 600;
     }
     .btn-primary:hover { opacity: 0.92; }
+
+    .btn-google {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--ivory);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 600;
+    }
+    .btn-google:hover { background: var(--sage-soft); border-color: var(--sage); }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .auth-divider::before, .auth-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
 
     .btn-soft {
       background: var(--bg-soft);
@@ -780,6 +816,18 @@
       </div>
 
       <button type="submit" class="btn-primary" style="width:100%;" id="signInBtn">Sign In</button>
+
+      <div class="auth-divider">or</div>
+
+      <button type="button" class="btn-google" id="googleSignInBtn" onclick="signInWithGoogle()">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.88c2.27-2.09 3.54-5.17 3.54-8.82z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.27v3.1C3.24 21.38 7.31 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.28 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.61H1.27C.46 8.23 0 10.06 0 12s.46 3.77 1.27 5.39l4.01-3.1z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.24 2.62 1.27 6.61l4.01 3.1c.95-2.85 3.6-4.96 6.72-4.96z"/>
+        </svg>
+        <span>Continue with Google</span>
+      </button>
     </form>
   </section>
 
@@ -1425,11 +1473,12 @@
   <script>
     const SUPABASE_URL = "https://gwcqlmqdtvkifkmpwfti.supabase.co";
     const SUPABASE_KEY = "sb_publishable_XcxfqfKSBNH4XfQDN7Jd7w_4WyplmTt";
+    const OAUTH_REDIRECT_URL = "https://byt2b.github.io/bussola-live.id/";
 
-    const INCOME_CATEGORIES = ["Salary and Bonuses", "Side Incomes", "Investments", "Bunga", "Account Receivable (AR)", "Others"];
+    const INCOME_CATEGORIES = ["Salary and Bonuses", "Side Incomes", "Investments", "Interest Income", "Account Receivable (AR)", "Others"];
     const EXPENSE_CATEGORIES = ["Groceries", "Investments", "Transport", "Utilities", "Health", "Entertainment", "Debt Payments", "Account Payable (AP)", "Others"];
     const BANK_OPTIONS = ["BCA", "BSI", "CIMB Niaga", "BNI", "BRI", "Mandiri", "Others"];
-    const EWALLET_OPTIONS = ["OVO", "GoPay", "DANA", "ShopeePay", "Other"];
+    const EWALLET_OPTIONS = ["OVO", "Go Pay", "DANA", "Shopee Pay", "Others"];
 
     const THEME_KEY = "bussola_planner_v2_theme";
     const PALETTE = ["#9eb08f", "#df9ea3", "#c8b39a", "#b4c3a7", "#e8c0c3", "#8c9c80", "#d3b594", "#a89f91"];
@@ -1540,17 +1589,50 @@
       if (el) el.textContent = text;
     }
 
+    async function signInWithGoogle() {
+      const errBox = document.getElementById("loginError");
+      const btn = document.getElementById("googleSignInBtn");
+      errBox.classList.add("hidden");
+      if (!sb) {
+        errBox.textContent = "Supabase Auth is not initialized.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      if (btn) btn.disabled = true;
+      try {
+        const { error } = await sb.auth.signInWithOAuth({
+          provider: "google",
+          options: { redirectTo: OAUTH_REDIRECT_URL }
+        });
+        if (error) throw error;
+      } catch (err) {
+        errBox.textContent = err.message || "Unable to start Google Sign-In.";
+        errBox.classList.remove("hidden");
+        if (btn) btn.disabled = false;
+      }
+    }
+
     function initSupabase() {
       if (window.supabase && SUPABASE_KEY && !SUPABASE_KEY.includes("ISI_KEY_KAMU")) {
         try {
           sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
           setSyncBadge("Supabase Ready");
-          sb.auth.onAuthStateChange((event, session) => {
+          sb.auth.onAuthStateChange(async (event, session) => {
             if (event === "SIGNED_OUT") {
               activeUser = null;
               state = defaultState();
             } else if (session && session.user) {
+              const prevUid = activeUser ? activeUser.id : null;
               activeUser = session.user;
+              if ((event === "SIGNED_IN" || event === "INITIAL_SESSION") && (!prevUid || prevUid !== session.user.id)) {
+                const authScreen = document.getElementById("authScreen");
+                if (authScreen && !authScreen.classList.contains("hidden")) {
+                  await pullFromCloud();
+                  state.profile.email = session.user.email || state.profile.email || "";
+                  localStorage.setItem(sessionKeyFor(activeUser.id), "1");
+                  enterApp();
+                }
+              }
             }
           });
         } catch {
@@ -2677,6 +2759,7 @@
     /* ========= BOOT ========= */
     window.addEventListener("load", async () => {
       applyTheme();
+      toggleBankField();
       initSupabase();
       if (sb) {
         const { data } = await sb.auth.getSession();

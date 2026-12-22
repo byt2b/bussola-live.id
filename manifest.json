@@ -1,0 +1,25 @@
+{
+  "name": "Bussola \u2014 Financial Planner",
+  "short_name": "Bussola",
+  "description": "Plan Beautifully. Spend Intentionally. Live Abundantly.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6efe6",
+  "theme_color": "#8d9e7e",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23e4eadb'/%3E%3Ccircle cx='96' cy='96' r='68' fill='none' stroke='%23697a5c' stroke-width='6'/%3E%3Ctext x='96' y='118' text-anchor='middle' font-family='Georgia,serif' font-size='84' font-weight='700' fill='%23697a5c'%3EB%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%23e4eadb'/%3E%3Ccircle cx='256' cy='256' r='182' fill='none' stroke='%23697a5c' stroke-width='16'/%3E%3Ctext x='256' y='316' text-anchor='middle' font-family='Georgia,serif' font-size='224' font-weight='700' fill='%23697a5c'%3EB%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
