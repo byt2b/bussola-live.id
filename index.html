@@ -1622,12 +1622,12 @@ async function verifyAllowedUser(client) {
           sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
           setSyncBadge("Supabase Ready");
           sb.auth.onAuthStateChange(async (event, session) => {
-            if (event === "SIGNED_OUT") {
-              activeUser = null;
-              state = defaultState();
-            } else if (session && session.user) {
-              const isAllowed = await verifyAllowedUser(sb);
-              if (!isAllowed) {
+      if (event === "SIGNED_OUT") {
+        activeUser = null;
+        state = defaultState();
+      } else if (session && session.user) {
+        const isAllowed = await verifyAllowedUser(sb);
+        if (!isAllowed) {
           try {
             await sb.auth.signOut({ scope: "local" });
           } catch (_) {}
@@ -1639,20 +1639,20 @@ async function verifyAllowedUser(client) {
           if (authScreen) authScreen.classList.remove("hidden");
           alert("This Google Account Isn't Registered As An Active Buyer. Activation First!");
           return;
-        }                }
-              const prevUid = activeUser ? activeUser.id : null;
-              activeUser = session.user;
-              if ((event === "SIGNED_IN" || event === "INITIAL_SESSION") && (!prevUid || prevUid !== session.user.id)) {
-                const authScreen = document.getElementById("authScreen");
-                if (authScreen && !authScreen.classList.contains("hidden")) {
-                  await pullFromCloud();
-                  state.profile.email = session.user.email || state.profile.email || "";
-                  localStorage.setItem(sessionKeyFor(activeUser.id), "1");
-                  enterApp();
-                }
-              }
-            }
-          });
+        }
+        const prevUid = activeUser ? activeUser.id : null;
+        activeUser = session.user;
+        if ((event === "SIGNED_IN" || event === "INITIAL_SESSION") && (!prevUid || prevUid !== session.user.id)) {
+          const authScreen = document.getElementById("authScreen");
+          if (authScreen && !authScreen.classList.contains("hidden")) {
+            await pullFromCloud();
+            state.profile.email = session.user.email || state.profile.email || "";
+            localStorage.setItem(sessionKeyFor(activeUser.id), "1");
+            enterApp();
+          }
+        }
+      }
+    });
         } catch {
           sb = null;
           setSyncBadge("Local Mode");
