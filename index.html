@@ -1611,7 +1611,15 @@
         if (btn) btn.disabled = false;
       }
     }
+async function verifyAllowedUser(client) {
+  const { error } = await client
+    .from("planner_states")
+    .select("user_id")
+    .limit(1);
 
+  if (!error) return true;
+  return false;
+}
     function initSupabase() {
       if (window.supabase && SUPABASE_KEY && !SUPABASE_KEY.includes("ISI_KEY_KAMU")) {
         try {
@@ -1622,6 +1630,15 @@
               activeUser = null;
               state = defaultState();
             } else if (session && session.user) {
+              const isAllowed = await verifyAllowedUser(sb);
+              if (!isAllowed) {
+                await sb.auth.signOut();
+                activeUser = null;
+                state = defaultState();
+                setSyncBadge("Akses Ditolak");
+                alert("This Google Account Isn't Registered As An Active Buyer. Activation first!");
+                return;
+                }
               const prevUid = activeUser ? activeUser.id : null;
               activeUser = session.user;
               if ((event === "SIGNED_IN" || event === "INITIAL_SESSION") && (!prevUid || prevUid !== session.user.id)) {
