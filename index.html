@@ -121,6 +121,21 @@
     .muted { color: var(--muted); }
     .small { font-size: 12.5px; }
 
+    /* Demo Banner */
+    .demo-banner {
+      background: var(--rose-soft);
+      border-bottom: 1px solid var(--rose);
+      color: var(--text);
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .demo-banner strong { color: var(--rose-dark); }
+
     /* Toast */
     .toast-wrap {
       position: fixed;
@@ -212,19 +227,6 @@
       font-size: 13px;
     }
     .btn-danger:hover { border-color: var(--danger); }
-
-    /* Demo Banner */
-    .demo-banner {
-      background: var(--sage-soft);
-      color: var(--sage-dark);
-      border-bottom: 1px solid var(--sage);
-      padding: 10px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
 
     /* Login Screen */
     .auth-screen {
@@ -780,7 +782,7 @@
     .tx-m-card { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
 
     @media print {
-      .sidebar, .topbar, .bottom-nav, .no-print, .demo-banner { display: none !important; }
+      .sidebar, .topbar, .bottom-nav, .demo-banner, .no-print { display: none !important; }
       .content { padding: 0; max-width: 100%; }
       body { background: #fff !important; color: #222 !important; }
       body.print-dashboard #page-reports { display: none !important; }
@@ -842,8 +844,8 @@
         <span>Continue with Google</span>
       </button>
 
-      <button type="button" class="btn-soft" id="tryDemoBtn" style="width:100%;margin-top:10px;" onclick="startDemoMode()">
-        Try Demo (Nov Sample)
+      <button type="button" class="btn-soft" style="width:100%;margin-top:10px;" id="demoModeBtn" onclick="startDemoMode()">
+        Try Demo (Sample Data)
       </button>
     </form>
   </section>
@@ -882,4 +884,1976 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
           <span>Reports</span>
         </button>
-        <button type="button" class
+        <button type="button" class="nav-btn" data-page="guidance" onclick="openPage('guidance')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          <span>Guidance</span>
+        </button>
+        <button type="button" class="nav-btn" data-page="setup" onclick="openPage('setup')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Setup</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-quote">
+        "A budget is telling your money where to go instead of wondering where it went."
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <div id="demoBanner" class="demo-banner hidden" role="status">
+        <span><strong>Demo Mode</strong> — Changes stay in this browser and are not synced to the cloud.</span>
+        <button type="button" class="btn-soft" style="min-height:34px;padding:4px 12px;font-size:12px;" onclick="exitDemoMode()">Sign In / Activate</button>
+      </div>
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-btn" onclick="toggleSidebar(true)" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="page-title-block">
+            <h1>Financial Planner</h1>
+            <div class="tagline">Plan Beautifully. Spend Intentionally. Live Abundantly.</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span id="syncStatus" class="sync-badge">Local Ready</span>
+          <div class="month-pill" title="Active Month">
+            <span class="month-short-label" id="activeMonthShortLabel">Dec-26</span>
+            <input type="month" id="activeMonthPicker" aria-label="Select active month" onchange="changeActiveMonth(this.value)" />
+          </div>
+          <button type="button" class="profile-btn" onclick="toggleProfileMenu()" aria-label="Profile menu">
+            <span class="avatar-circle" id="avatarInitial">B<span id="notifDot" class="notif-dot hidden"></span></span>
+            <span id="profileShortName" class="profile-label-text">Profile</span>
+          </button>
+
+          <div id="profileMenu" class="profile-menu hidden" role="dialog" aria-label="Profile and Notifications">
+            <div class="row" style="margin-bottom:10px;">
+              <div>
+                <div style="font-weight:700;" id="menuProfileName">Bussola User</div>
+                <div class="muted small" id="menuProfileEmail">-</div>
+              </div>
+            </div>
+            <div style="border-top:1px solid var(--border);padding-top:10px;margin-bottom:12px;">
+              <div class="card-title" style="margin-bottom:8px;">Notifications</div>
+              <div id="notifList"></div>
+            </div>
+            <button type="button" class="btn-danger" style="width:100%;" onclick="signOut()">Sign Out</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- 1. DASHBOARD -->
+        <section id="page-dashboard">
+          <div class="print-pdf-header">
+            <h2>Bussola — Financial Dashboard Report</h2>
+            <p id="printPdfMeta">Visual Summary &amp; Charts</p>
+          </div>
+          <div class="kpi-grid" id="kpiGrid"></div>
+
+          <div class="dash-mid">
+            <div class="card">
+              <div style="text-align:center;margin-bottom:10px;">
+                <span class="card-title">Expenses Overview</span>
+                <div class="card-ornament"></div>
+              </div>
+              <div class="donut-wrap">
+                <canvas id="donutChart"></canvas>
+                <div class="donut-center">
+                  <strong id="donutTotalText">IDR 0</strong>
+                  <span>Total Expenses</span>
+                </div>
+              </div>
+              <div id="donutLegendList" class="donut-legend-list"></div>
+            </div>
+
+            <div class="card" style="display:flex;flex-direction:column;">
+              <div style="text-align:center;margin-bottom:10px;">
+                <span class="card-title">Expenses Trend</span>
+                <div class="card-ornament"></div>
+              </div>
+              <div class="chart-scroll" style="flex:1;">
+                <div class="chart-box"><canvas id="trendChart"></canvas></div>
+              </div>
+              <div class="trend-footer-stats">
+                <div>
+                  <div class="tf-label">Avg. Monthly Expenses</div>
+                  <div class="tf-val" id="avgMonthlyExp">IDR 0</div>
+                </div>
+                <div>
+                  <div class="tf-label">This Month vs Last</div>
+                  <div class="tf-val" id="momCompare">0%</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="text-align:center;margin-bottom:12px;">
+                <span class="card-title">Expenses by Category</span>
+                <div class="card-ornament"></div>
+              </div>
+              <div id="topCategoriesList" class="cat-mini-list"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <span class="card-title">Monthly Analytics Chart</span>
+                <div class="small muted">Income, Expenses, Investment, Debt Payments &amp; Wallet Balances</div>
+              </div>
+              <button type="button" class="btn-soft no-print" onclick="openPage('reports')">Reports</button>
+            </div>
+            <div class="chart-scroll">
+              <div class="chart-box" style="height:280px;"><canvas id="monthlyAnalyticsChart"></canvas></div>
+            </div>
+            <div id="dashWalletStrip" class="grid-3" style="margin-top:16px;"></div>
+          </div>
+
+          <div class="quote-footer">
+            "Financial freedom is available to those who learn about it and work for it."
+          </div>
+        </section>
+
+        <!-- 2. TRANSACTIONS -->
+        <section id="page-transactions" class="stack hidden">
+          <div>
+            <h2 style="font-size:30px;">Transactions</h2>
+            <p class="muted small" style="margin:2px 0 0;">Record Income, Expenses, and Wallet Transfers with instant balance updates.</p>
+          </div>
+
+          <form id="txForm" class="card" novalidate>
+            <div class="card-head">
+              <span class="card-title" id="txFormTitle">Add Transaction</span>
+              <button type="button" class="btn-soft hidden" id="txCancelEditBtn" onclick="cancelEditTx()">Cancel Edit</button>
+            </div>
+            <input type="hidden" id="txEditId" />
+            <div class="grid-3">
+              <div class="form-group">
+                <label for="txType">Type</label>
+                <select id="txType" onchange="populateTxCategories()" required>
+                  <option value="Income">Income</option>
+                  <option value="Expenses">Expenses</option>
+                  <option value="Transfer">Transfer</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="txDate">Date</label>
+                <input type="date" id="txDate" required />
+              </div>
+              <div class="form-group">
+                <label for="txAmount">Amount (IDR)</label>
+                <input type="number" id="txAmount" min="1" step="1" placeholder="e.g. 250000" required />
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="form-group">
+                <label for="txCategory">Category</label>
+                <select id="txCategory" onchange="handleTxCategoryChange()" required></select>
+              </div>
+              <div class="form-group">
+                <label for="txWallet">Wallet / Account</label>
+                <select id="txWallet" required></select>
+              </div>
+              <div class="form-group">
+                <label for="txMethod">Payment Method</label>
+                <select id="txMethod" required>
+                  <option value="Bank Transfer">Bank Transfer</option>
+                  <option value="Debit Card">Debit Card</option>
+                  <option value="Credit Card">Credit Card</option>
+                  <option value="E-Wallet">E-Wallet</option>
+                  <option value="Cash">Cash</option>
+                  <option value="Direct Deposit">Direct Deposit</option>
+                  <option value="Auto Pay">Auto Pay</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group hidden" id="txLinkedApGroup">
+              <label for="txLinkedAp">Deduct AP Bill (Optional — sync AR &rarr; AP)</label>
+              <select id="txLinkedAp"></select>
+            </div>
+            <div class="form-group hidden" id="txToWalletGroup">
+              <label for="txToWallet">Destination Wallet (Transfer To)</label>
+              <select id="txToWallet"></select>
+            </div>
+            <div class="form-group">
+              <label for="txDesc">Description</label>
+              <input type="text" id="txDesc" placeholder="e.g. Monthly Salary or Weekly Groceries" required />
+            </div>
+            <button type="submit" class="btn-primary" id="txSubmitBtn">Save Transaction</button>
+          </form>
+
+          <div class="card" id="apTrackerCard">
+            <div class="card-head">
+              <div>
+                <span class="card-title">AP &amp; AR Bill Sync</span>
+                <div class="small muted">Income transactions categorized as <strong>Account Receivable (AR)</strong> and linked to an AP bill will automatically deduct its remaining balance.</div>
+              </div>
+              <span class="pill pill-neutral" id="apTotalRemainingBadge">Remaining AP: IDR 0</span>
+            </div>
+            <div class="table-wrap" id="apTrackerTableWrap"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Transaction History</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <input type="search" id="txSearch" placeholder="Search..." oninput="renderTransactions()" style="width:160px;min-height:40px;" />
+                <select id="txFilterType" onchange="renderTransactions()" style="width:130px;min-height:40px;">
+                  <option value="all">All Types</option>
+                  <option value="Income">Income</option>
+                  <option value="Expenses">Expenses</option>
+                  <option value="Transfer">Transfer</option>
+                </select>
+                <select id="txFilterCat" onchange="renderTransactions()" style="width:155px;min-height:40px;">
+                  <option value="all">All Categories</option>
+                </select>
+                <select id="txFilterWallet" onchange="renderTransactions()" style="width:155px;min-height:40px;">
+                  <option value="all">All Wallets</option>
+                </select>
+                <input type="month" id="txFilterMonth" onchange="renderTransactions()" style="width:150px;min-height:40px;" />
+              </div>
+            </div>
+            <div class="table-wrap tx-table-desktop" id="txTableWrap"></div>
+            <div class="tx-cards-mobile" id="txCardsMobile"></div>
+          </div>
+        </section>
+
+        <!-- 3. WALLETS -->
+        <section id="page-wallets" class="stack hidden">
+          <div>
+            <h2 style="font-size:30px;">Wallets</h2>
+            <p class="muted small" style="margin:2px 0 0;">Manage Cash, E-Wallet, Credit Card, and Debit Card accounts.</p>
+          </div>
+          <form id="walletForm" class="card" novalidate>
+            <div class="card-head"><span class="card-title">Add New Wallet</span></div>
+            <div class="grid-3">
+              <div class="form-group">
+                <label for="wName">Wallet Name</label>
+                <input type="text" id="wName" placeholder="e.g. Main BCA" required />
+              </div>
+              <div class="form-group">
+                <label for="wType">Wallet Type</label>
+                <select id="wType" onchange="toggleBankField()" required>
+                  <option value="Debit Card">Debit Card</option>
+                  <option value="Credit Card">Credit Card</option>
+                  <option value="E-Wallet">E-Wallet</option>
+                  <option value="Cash">Cash</option>
+                </select>
+              </div>
+              <div class="form-group" id="wBankGroup">
+                <label for="wBank" id="wBankLabel">Bank</label>
+                <select id="wBank">
+                  <option value="BCA">BCA</option>
+                  <option value="BSI">BSI</option>
+                  <option value="CIMB Niaga">CIMB Niaga</option>
+                  <option value="BNI">BNI</option>
+                  <option value="BRI">BRI</option>
+                  <option value="Mandiri">Mandiri</option>
+                  <option value="Others">Others</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group" style="max-width:280px;">
+              <label for="wInitBal">Opening Balance (IDR)</label>
+              <input type="number" id="wInitBal" min="0" step="1" value="0" />
+            </div>
+            <button type="submit" class="btn-primary">Add Wallet</button>
+          </form>
+          <div class="grid-3" id="walletsGrid"></div>
+        </section>
+
+        <!-- 4. CALENDAR -->
+        <section id="page-calendar" class="stack hidden">
+          <div class="row">
+            <div>
+              <h2 style="font-size:30px;">Calendar</h2>
+              <p class="muted small" style="margin:2px 0 0;">Click any date to inspect Income, Expenses, and Debt Payments.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button type="button" class="btn-soft" onclick="shiftCalendarMonth(-1)" aria-label="Previous month">&larr;</button>
+              <strong id="calLabel" style="min-width:140px;text-align:center;font-family:var(--font-display);font-size:22px;"></strong>
+              <button type="button" class="btn-soft" onclick="shiftCalendarMonth(1)" aria-label="Next month">&rarr;</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="cal-grid" id="calDowRow"></div>
+            <div class="cal-grid" id="calDaysGrid" style="margin-top:6px;"></div>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;">
+              <span class="pill pill-income">Income</span>
+              <span class="pill pill-expense">Expenses</span>
+              <span class="pill pill-neutral">Debt Payments</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title" id="calDetailTitle">Activity Details</span></div>
+            <div id="calDetailBody" class="muted small">Select a date on the calendar to view transactions.</div>
+          </div>
+        </section>
+
+        <!-- 5. GOALS -->
+        <section id="page-goals" class="stack hidden">
+          <div>
+            <h2 style="font-size:30px;">Monthly Savings Goal</h2>
+            <p class="muted small" style="margin:2px 0 0;">Set your target for the month and track your net savings progress.</p>
+          </div>
+          <div class="grid-2">
+            <form id="goalForm" class="card" novalidate>
+              <div class="card-head"><span class="card-title">Target Settings</span></div>
+              <div class="form-group">
+                <label for="goalTargetInput">Monthly Savings Target (IDR)</label>
+                <input type="number" id="goalTargetInput" min="0" step="1" placeholder="e.g. 5000000" required />
+              </div>
+              <button type="submit" class="btn-primary">Save Monthly Goal</button>
+            </form>
+            <div class="card" id="goalStatusCard"></div>
+          </div>
+        </section>
+
+        <!-- 6. REPORTS -->
+        <section id="page-reports" class="stack hidden">
+          <div class="row no-print">
+            <div>
+              <h2 style="font-size:30px;">Reports</h2>
+              <p class="muted small" style="margin:2px 0 0;">Complete category breakdown, monthly trends, and wallet balances.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-soft" onclick="exportReportsCSV()">Export CSV</button>
+              <button type="button" class="btn-soft" onclick="exportReportsExcel()">Export Excel (.xlsx)</button>
+              <button type="button" class="btn-primary" onclick="exportDashboardPDF()">Export PDF</button>
+            </div>
+          </div>
+          <div class="card no-print">
+            <div class="grid-3">
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="repStart">From Date</label>
+                <input type="date" id="repStart" onchange="renderReports()" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="repEnd">To Date</label>
+                <input type="date" id="repEnd" onchange="renderReports()" />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="repCategory">Category Filter</label>
+                <select id="repCategory" onchange="renderReports()">
+                  <option value="all">All Categories</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head"><span class="card-title">Full Expenses by Category</span></div>
+              <div class="table-wrap" id="repCatTableWrap"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Wallet Balance Report</span></div>
+              <div class="table-wrap" id="repWalletTableWrap"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Monthly Breakdown (Income, Expenses, Investment, Debt)</span></div>
+            <div class="chart-scroll" style="margin-bottom:16px;">
+              <div class="chart-box" style="height:260px;"><canvas id="repMonthlyChart"></canvas></div>
+            </div>
+            <div class="table-wrap" id="repMonthlyTableWrap"></div>
+          </div>
+        </section>
+
+        <!-- 6b. GUIDANCE (Visual & Minimal — English Only) -->
+        <section id="page-guidance" class="stack hidden">
+          <div class="row">
+            <div>
+              <h2 style="font-size:30px;">Quick Start Guide</h2>
+              <p class="muted small" style="margin:2px 0 0;">6 simple steps to get the most out of Bussola.</p>
+            </div>
+            <button type="button" class="btn-soft" onclick="openPage('dashboard')">Back to Dashboard</button>
+          </div>
+
+          <style>
+            .guide-grid {
+              display: grid;
+              grid-template-columns: repeat(3, minmax(0, 1fr));
+              gap: 16px;
+            }
+            @media (max-width: 1080px) { .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+            @media (max-width: 680px) { .guide-grid { grid-template-columns: 1fr; } }
+            .guide-card {
+              background: var(--bg-card);
+              border: 1px solid var(--border);
+              border-radius: 22px;
+              padding: 22px 20px;
+              box-shadow: var(--shadow);
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              text-align: center;
+              gap: 10px;
+            }
+            .guide-step-badge {
+              font-size: 11px;
+              font-weight: 700;
+              letter-spacing: 0.08em;
+              text-transform: uppercase;
+              padding: 4px 12px;
+              border-radius: 999px;
+              background: var(--bg-soft);
+              color: var(--muted);
+            }
+            .guide-icon {
+              width: 64px;
+              height: 64px;
+              border-radius: 20px;
+              display: grid;
+              place-items: center;
+              margin: 4px 0 2px;
+            }
+            .guide-icon.sage { background: var(--sage-soft); color: var(--sage-dark); border: 1px solid var(--sage); }
+            .guide-icon.rose { background: var(--rose-soft); color: var(--rose-dark); border: 1px solid var(--rose); }
+            .guide-card h3 {
+              font-family: var(--font-body);
+              font-size: 15px;
+              font-weight: 700;
+              color: var(--text);
+              margin: 0;
+            }
+            .guide-card p {
+              margin: 0;
+              font-size: 13px;
+              color: var(--muted);
+              line-height: 1.5;
+            }
+          </style>
+
+          <div class="guide-grid">
+            <div class="guide-card">
+              <span class="guide-step-badge">Step 1</span>
+              <div class="guide-icon sage">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              </div>
+              <h3>Setup &amp; Start Fresh</h3>
+              <p>Update your profile, change password, or click <strong>Clear Sample Data</strong> to start from zero.</p>
+              <button type="button" class="btn-soft" style="margin-top:auto;width:100%;" onclick="openPage('setup')">Go to Setup</button>
+            </div>
+
+            <div class="guide-card">
+              <span class="guide-step-badge">Step 2</span>
+              <div class="guide-icon rose">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M16 12h4"/><path d="M2 10h20"/></svg>
+              </div>
+              <h3>Add Your Wallets</h3>
+              <p>Create Cash, E-Wallet, Debit, or Credit Card accounts with their opening balances.</p>
+              <button type="button" class="btn-soft" style="margin-top:auto;width:100%;" onclick="openPage('wallets')">Go to Wallets</button>
+            </div>
+
+            <div class="guide-card">
+              <span class="guide-step-badge">Step 3</span>
+              <div class="guide-icon sage">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5-5 5 5"/><path d="M12 5v14"/><path d="M17 14l-5 5-5-5"/></svg>
+              </div>
+              <h3>Record Transactions</h3>
+              <p>Log <strong>Income</strong>, <strong>Expenses</strong>, or <strong>Transfer</strong> between wallets. Link AR to AP bills to auto-deduct.</p>
+              <button type="button" class="btn-soft" style="margin-top:auto;width:100%;" onclick="openPage('transactions')">Go to Transactions</button>
+            </div>
+
+            <div class="guide-card">
+              <span class="guide-step-badge">Step 4</span>
+              <div class="guide-icon rose">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+              </div>
+              <h3>Goals &amp; Calendar</h3>
+              <p>Set a monthly savings target and click any date on the calendar to review daily activity.</p>
+              <button type="button" class="btn-soft" style="margin-top:auto;width:100%;" onclick="openPage('goals')">Go to Goals</button>
+            </div>
+
+            <div class="guide-card">
+              <span class="guide-step-badge">Step 5</span>
+              <div class="guide-icon sage">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+              </div>
+              <h3>Export Reports</h3>
+              <p>Download <strong>Excel (.xlsx)</strong> with live formulas, raw <strong>CSV</strong>, or a dashboard-style <strong>PDF</strong>.</p>
+              <button type="button" class="btn-soft" style="margin-top:auto;width:100%;" onclick="openPage('reports')">Go to Reports</button>
+            </div>
+
+            <div class="guide-card">
+              <span class="guide-step-badge">Step 6</span>
+              <div class="guide-icon rose">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              </div>
+              <h3>Sync &amp; Backup</h3>
+              <p>Data auto-syncs to the cloud when signed in. Use <strong>Export JSON</strong> in Setup for local backups.</p>
+              <button type="button" class="btn-soft" style="margin-top:auto;width:100%;" onclick="openPage('setup')">Backup Now</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. SETUP -->
+        <section id="page-setup" class="stack hidden">
+          <div>
+            <h2 style="font-size:30px;">Setup</h2>
+            <p class="muted small" style="margin:2px 0 0;">Appearance, profile information, password, and data controls.</p>
+          </div>
+          <div class="grid-2">
+            <div class="stack">
+              <form id="profileForm" class="card" novalidate>
+                <div class="card-head"><span class="card-title">Profile Settings</span></div>
+                <div class="form-group">
+                  <label for="profName">Display Name</label>
+                  <input type="text" id="profName" placeholder="Your name" required />
+                </div>
+                <div class="form-group">
+                  <label for="profEmail">Email</label>
+                  <input type="email" id="profEmail" placeholder="you@example.com" required />
+                </div>
+                <button type="submit" class="btn-primary">Save Profile</button>
+              </form>
+
+              <form id="changePasswordForm" class="card" novalidate>
+                <div class="card-head">
+                  <span class="card-title">Change Password</span>
+                  <span class="pill pill-neutral">Supabase Auth</span>
+                </div>
+                <p class="muted small" style="margin:0 0 12px;">Updates your account password directly in Supabase Auth for future sign-ins.</p>
+                <div id="pwChangeError" class="auth-error hidden" role="alert"></div>
+                <div class="form-group">
+                  <label for="newPasswordInput">New Password</label>
+                  <div class="pw-wrap">
+                    <input type="password" id="newPasswordInput" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required />
+                    <button type="button" class="pw-toggle" onclick="togglePassword('newPasswordInput', this)">Show</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="confirmPasswordInput">Confirm New Password</label>
+                  <div class="pw-wrap">
+                    <input type="password" id="confirmPasswordInput" autocomplete="new-password" minlength="6" placeholder="Repeat new password" required />
+                    <button type="button" class="pw-toggle" onclick="togglePassword('confirmPasswordInput', this)">Show</button>
+                  </div>
+                </div>
+                <button type="submit" class="btn-primary" id="changePwBtn">Update Password</button>
+              </form>
+            </div>
+
+            <div class="card stack">
+              <div class="card-head" style="margin-bottom:0;"><span class="card-title">Theme &amp; Data</span></div>
+              <div class="row" style="padding:12px;background:var(--bg-soft);border-radius:14px;">
+                <div><strong style="display:block;">Appearance</strong><span class="muted small" id="themeLabel">Light Mode</span></div>
+                <button type="button" class="btn-soft" onclick="toggleTheme()" id="themeSwitchBtn">Switch to Dark</button>
+              </div>
+              <div class="row" style="padding:12px;background:var(--bg-soft);border-radius:14px;">
+                <div><strong style="display:block;">Backup / Restore</strong><span class="muted small">Export or import JSON snapshot</span></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn-soft" onclick="exportBackupJSON()">Export JSON</button>
+                  <button type="button" class="btn-soft" onclick="document.getElementById('importJsonInput').click()">Import JSON</button>
+                  <input type="file" id="importJsonInput" accept=".json,application/json" hidden onchange="importBackupJSON(event)" />
+                </div>
+              </div>
+              <div class="row" style="padding:12px;background:var(--bg-soft);border-radius:14px;">
+                <div><strong style="display:block;">Clear Sample Data</strong><span class="muted small">Remove default demo transactions to start fresh</span></div>
+                <button type="button" class="btn-soft" onclick="confirmClearSampleData()">Clear Sample</button>
+              </div>
+              <div class="row" style="padding:12px;background:var(--danger-soft);border-radius:14px;">
+                <div><strong style="display:block;color:var(--danger);">Reset All Transactions</strong><span class="muted small">Sets transaction history to 0</span></div>
+                <button type="button" class="btn-danger" onclick="confirmResetTransactions()">Reset to 0</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Mobile Navigation">
+      <button type="button" data-page="dashboard" class="active" onclick="openPage('dashboard')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>Home</span>
+      </button>
+      <button type="button" data-page="transactions" onclick="openPage('transactions')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h13M8 12h13M8 18h13"/></svg><span>Transact</span>
+      </button>
+      <button type="button" data-page="wallets" onclick="openPage('wallets')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M16 12h4"/></svg><span>Wallets</span>
+      </button>
+      <button type="button" data-page="goals" onclick="openPage('goals')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span>Goals</span>
+      </button>
+      <button type="button" data-page="reports" onclick="openPage('reports')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 20V10M12 20V4M6 20v-6"/></svg><span>Reports</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmBackdrop" class="modal-backdrop hidden" onclick="if(event.target===this) closeConfirm()">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <h3 id="confirmTitle" style="font-size:24px;margin-bottom:8px;">Are you sure?</h3>
+      <p id="confirmMessage" class="muted" style="margin:0 0 20px;"></p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" class="btn-soft" onclick="closeConfirm()">Cancel</button>
+        <button type="button" class="btn-danger" id="confirmActionBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://gwcqlmqdtvkifkmpwfti.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_XcxfqfKSBNH4XfQDN7Jd7w_4WyplmTt";
+    const OAUTH_REDIRECT_URL = "https://byt2b.github.io/bussola-live.id/";
+
+    const INCOME_CATEGORIES = ["Salary and Bonuses", "Side Incomes", "Investments", "Interest Income", "Account Receivable (AR)", "Others"];
+    const EXPENSE_CATEGORIES = ["Groceries", "Investments", "Transport", "Utilities", "Health", "Entertainment", "Debt Payments", "Account Payable (AP)", "Others"];
+    const BANK_OPTIONS = ["BCA", "BSI", "CIMB Niaga", "BNI", "BRI", "Mandiri", "Others"];
+    const EWALLET_OPTIONS = ["OVO", "Go Pay", "DANA", "Shopee Pay", "Others"];
+
+    const THEME_KEY = "bussola_planner_v2_theme";
+    const PALETTE = ["#9eb08f", "#df9ea3", "#c8b39a", "#b4c3a7", "#e8c0c3", "#8c9c80", "#d3b594", "#a89f91"];
+
+    let sb = null;
+    let activeUser = null;
+    let isDemoMode = false;
+    let isHydrating = false;
+    let isRejectingAuth = false;
+    let authCheckPromise = null;
+    let currentPage = "dashboard";
+    let charts = {};
+    let pendingConfirmFn = null;
+    let selectedCalDate = null;
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth();
+
+    function storageKeyFor(userId) {
+      return `bussola_planner_v2_state_${userId || "guest"}`;
+    }
+    function sessionKeyFor(userId) {
+      return `bussola_planner_v2_session_${userId || "guest"}`;
+    }
+
+    function currentMonthStr() {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+    }
+
+    function ymOffset(monthsBack) {
+      const d = new Date();
+      d.setDate(1);
+      d.setMonth(d.getMonth() - monthsBack);
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+    }
+
+    function defaultState(email = "") {
+      const txs = [];
+      const plan = [
+        { back: 5, inc: 12000000, gro: 1550000, uti: 620000, inv: 1800000, deb: 1100000, tra: 480000, hea: 320000 },
+        { back: 4, inc: 12500000, gro: 1420000, uti: 640000, inv: 1900000, deb: 1150000, tra: 450000, hea: 400000 },
+        { back: 3, inc: 13200000, gro: 1680000, uti: 690000, inv: 2000000, deb: 1200000, tra: 520000, hea: 350000 },
+        { back: 2, inc: 12800000, gro: 1500000, uti: 610000, inv: 1950000, deb: 1180000, tra: 410000, hea: 290000 },
+        { back: 1, inc: 13500000, gro: 1620000, uti: 670000, inv: 2100000, deb: 1250000, tra: 460000, hea: 500000 },
+        { back: 0, inc: 12500000, gro: 1450000, uti: 650000, inv: 2000000, deb: 1200000, tra: 420000, hea: 550000 }
+      ];
+      plan.forEach((p, idx) => {
+        const ym = ymOffset(p.back);
+        txs.push({ id: `seed_inc_${idx}`, date: `${ym}-01`, description: "Monthly Salary", category: "Salary and Bonuses", walletId: "w_bca", method: "Direct Deposit", amount: p.inc, type: "Income" });
+        if (p.back === 0) {
+          txs.push({ id: `seed_side_${idx}`, date: `${ym}-10`, description: "Freelance Project", category: "Side Incomes", walletId: "w_bca", method: "Bank Transfer", amount: 2500000, type: "Income" });
+        }
+        txs.push({ id: `seed_gro_${idx}`, date: `${ym}-03`, description: "Weekly Groceries", category: "Groceries", walletId: "w_bca", method: "Debit Card", amount: p.gro, type: "Expenses" });
+        txs.push({ id: `seed_uti_${idx}`, date: `${ym}-05`, description: "Electricity & Water", category: "Utilities", walletId: "w_bca", method: "Auto Pay", amount: p.uti, type: "Expenses" });
+        txs.push({ id: `seed_inv_${idx}`, date: `${ym}-06`, description: "Mutual Fund Deposit", category: "Investments", walletId: "w_bca", method: "Bank Transfer", amount: p.inv, type: "Expenses" });
+        txs.push({ id: `seed_deb_${idx}`, date: `${ym}-08`, description: "Credit Card Installment", category: "Debt Payments", walletId: "w_mandiri", method: "Credit Card", amount: p.deb, type: "Expenses" });
+        txs.push({ id: `seed_tra_${idx}`, date: `${ym}-12`, description: "Fuel & Commute", category: "Transport", walletId: "w_cash", method: "Cash", amount: p.tra, type: "Expenses" });
+        txs.push({ id: `seed_hea_${idx}`, date: `${ym}-14`, description: "Health Checkup", category: "Health", walletId: "w_bca", method: "Debit Card", amount: p.hea, type: "Expenses" });
+      });
+
+      const baseName = email ? email.split("@")[0] : "Bussola User";
+      return {
+        profile: { name: baseName, email: email || "" },
+        activeMonth: currentMonthStr(),
+        monthlyGoal: 0,
+        monthlyBudget: 7000000,
+        wallets: [
+          { id: "w_cash", name: "Cash", type: "Cash", bank: "", openingBalance: 0 }
+        ],
+        transactions: txs
+      };
+    }
+
+    function normalizeState(raw, email = "") {
+      const fallback = defaultState(email);
+      const src = raw && typeof raw === "object" ? raw : {};
+      const wallets = Array.isArray(src.wallets) && src.wallets.length ? src.wallets : fallback.wallets;
+      const transactions = Array.isArray(src.transactions) ? src.transactions : [];
+      return {
+        profile: {
+          name: (src.profile && src.profile.name) || fallback.profile.name,
+          email: (src.profile && src.profile.email) || email || ""
+        },
+        activeMonth: typeof src.activeMonth === "string" && src.activeMonth ? src.activeMonth : currentMonthStr(),
+        monthlyGoal: Number.isFinite(Number(src.monthlyGoal)) ? Number(src.monthlyGoal) : 0,
+        monthlyBudget: Number.isFinite(Number(src.monthlyBudget)) ? Number(src.monthlyBudget) : 7000000,
+        wallets,
+        transactions
+      };
+    }
+
+    let state = defaultState();
+    let theme = localStorage.getItem(THEME_KEY) || "light";
+
+    function loadLocalState(userId, email = "") {
+      try {
+        const raw = localStorage.getItem(storageKeyFor(userId));
+        return normalizeState(raw ? JSON.parse(raw) : null, email);
+      } catch {
+        return defaultState(email);
+      }
+    }
+
+    function saveLocalState() {
+      const uid = isDemoMode ? "demo" : (activeUser ? activeUser.id : "guest");
+      localStorage.setItem(storageKeyFor(uid), JSON.stringify(state));
+    }
+
+    function setSyncBadge(text) {
+      const el = document.getElementById("syncStatus");
+      if (el) el.textContent = text;
+    }
+
+    function updateDemoBanner() {
+      const banner = document.getElementById("demoBanner");
+      if (banner) banner.classList.toggle("hidden", !isDemoMode);
+    }
+
+    function startDemoMode() {
+      isDemoMode = true;
+      activeUser = { id: "demo", email: "demo@bussola.local" };
+      state = defaultState("demo@bussola.local");
+      state.profile.name = "Demo Guest";
+      saveLocalState();
+      setSyncBadge("Demo Mode");
+      updateDemoBanner();
+      enterApp();
+      toast("Demo Mode active — local sample data only.");
+    }
+
+    function exitDemoMode() {
+      isDemoMode = false;
+      activeUser = null;
+      state = defaultState();
+      updateDemoBanner();
+      document.getElementById("appShell").classList.add("hidden");
+      document.getElementById("authScreen").classList.remove("hidden");
+    }
+
+    async function signInWithGoogle() {
+      const errBox = document.getElementById("loginError");
+      const btn = document.getElementById("googleSignInBtn");
+      errBox.classList.add("hidden");
+      if (!sb) {
+        errBox.textContent = "Supabase Auth is not initialized.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      if (btn) btn.disabled = true;
+      try {
+        const { error } = await sb.auth.signInWithOAuth({
+          provider: "google",
+          options: { redirectTo: OAUTH_REDIRECT_URL }
+        });
+        if (error) throw error;
+      } catch (err) {
+        errBox.textContent = err.message || "Unable to start Google Sign-In.";
+        errBox.classList.remove("hidden");
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function initSupabase() {
+      if (window.supabase && SUPABASE_KEY && !SUPABASE_KEY.includes("ISI_KEY_KAMU")) {
+        try {
+          sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+          setSyncBadge("Supabase Ready");
+          sb.auth.onAuthStateChange(async (event, session) => {
+            if (isRejectingAuth) return;
+            if (event === "SIGNED_OUT") {
+              if (!isDemoMode) {
+                activeUser = null;
+                state = defaultState();
+              }
+            } else if (session && session.user) {
+              if (authCheckPromise) return;
+              authCheckPromise = (async () => {
+                try {
+                  const prevUid = activeUser && !isDemoMode ? activeUser.id : null;
+                  isDemoMode = false;
+                  activeUser = session.user;
+                  if ((event === "SIGNED_IN" || event === "INITIAL_SESSION") && (!prevUid || prevUid !== session.user.id)) {
+                    const authScreen = document.getElementById("authScreen");
+                    if (authScreen && !authScreen.classList.contains("hidden")) {
+                      await pullFromCloud();
+                      state.profile.email = session.user.email || state.profile.email || "";
+                      localStorage.setItem(sessionKeyFor(activeUser.id), "1");
+                      updateDemoBanner();
+                      enterApp();
+                    }
+                  }
+                } finally {
+                  authCheckPromise = null;
+                }
+              })();
+            }
+          });
+        } catch {
+          sb = null;
+          setSyncBadge("Local Mode");
+        }
+      } else {
+        setSyncBadge("Local Mode");
+      }
+    }
+
+    async function syncToCloud() {
+      state = normalizeState(state, activeUser?.email || "");
+      saveLocalState();
+      if (isDemoMode) {
+        setSyncBadge("Demo Mode");
+        return;
+      }
+      if (!sb || !activeUser || isHydrating) return;
+      try {
+        setSyncBadge("Syncing...");
+        const { error } = await sb
+          .from("planner_states")
+          .upsert(
+            {
+              user_id: activeUser.id,
+              state_json: state,
+              updated_at: new Date().toISOString()
+            },
+            { onConflict: "user_id" }
+          );
+        if (error) throw error;
+        setSyncBadge("Synced");
+      } catch (err) {
+        console.error("syncToCloud error:", err);
+        setSyncBadge("Local Saved");
+      }
+    }
+
+    async function pullFromCloud() {
+      if (isDemoMode || !sb || !activeUser) return;
+      isHydrating = true;
+      try {
+        setSyncBadge("Syncing...");
+        const { data, error } = await sb
+          .from("planner_states")
+          .select("state_json")
+          .eq("user_id", activeUser.id)
+          .maybeSingle();
+        if (error) throw error;
+
+        if (data && data.state_json && typeof data.state_json === "object" && Array.isArray(data.state_json.wallets)) {
+          state = normalizeState(data.state_json, activeUser.email || "");
+          saveLocalState();
+          setSyncBadge("Synced");
+        } else {
+          state = loadLocalState(activeUser.id, activeUser.email || "");
+          isHydrating = false;
+          await syncToCloud();
+          return;
+        }
+      } catch (err) {
+        console.error("pullFromCloud error:", err);
+        state = loadLocalState(activeUser.id, activeUser.email || "");
+        setSyncBadge("Local Mode");
+      } finally {
+        isHydrating = false;
+      }
+    }
+
+    function fmtIDR(val) {
+      const n = Math.round(Number(val) || 0);
+      const sign = n < 0 ? "-" : "";
+      return sign + "IDR " + Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function toast(msg, type) {
+      const wrap = document.getElementById("toastWrap");
+      const el = document.createElement("div");
+      el.className = "toast " + (type || "info");
+      el.innerHTML = `<span>${esc(msg)}</span><button type="button" aria-label="Close" onclick="this.parentElement.remove()">&times;</button>`;
+      wrap.appendChild(el);
+      setTimeout(() => { if (el.parentElement) el.remove(); }, 4000);
+    }
+
+    function togglePassword(id, btn) {
+      const el = document.getElementById(id);
+      const show = el.type === "password";
+      el.type = show ? "text" : "password";
+      btn.textContent = show ? "Hide" : "Show";
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", theme);
+      const isDark = theme === "dark";
+      const lbl = document.getElementById("themeLabel");
+      const sw = document.getElementById("themeSwitchBtn");
+      const lbtn = document.getElementById("loginThemeBtn");
+      if (lbl) lbl.textContent = isDark ? "Dark Mode" : "Light Mode";
+      if (sw) sw.textContent = isDark ? "Switch to Light" : "Switch to Dark";
+      if (lbtn) lbtn.textContent = isDark ? "Light Mode" : "Dark Mode";
+    }
+
+    function toggleTheme() {
+      theme = theme === "light" ? "dark" : "light";
+      localStorage.setItem(THEME_KEY, theme);
+      applyTheme();
+      if (!document.getElementById("appShell").classList.contains("hidden")) renderAll();
+    }
+
+    function toggleSidebar(open) {
+      document.getElementById("sidebar").classList.toggle("open", open);
+      document.getElementById("sidebarBackdrop").classList.toggle("hidden", !open);
+    }
+
+    function toggleProfileMenu() { document.getElementById("profileMenu").classList.toggle("hidden"); }
+
+    function openConfirm(title, message, onConfirm) {
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmMessage").textContent = message;
+      pendingConfirmFn = onConfirm;
+      document.getElementById("confirmBackdrop").classList.remove("hidden");
+    }
+    function closeConfirm() { document.getElementById("confirmBackdrop").classList.add("hidden"); pendingConfirmFn = null; }
+    document.getElementById("confirmActionBtn").addEventListener("click", () => { if (pendingConfirmFn) pendingConfirmFn(); closeConfirm(); });
+
+    /* ========= AUTH ========= */
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      const errBox = document.getElementById("loginError");
+      const btn = document.getElementById("signInBtn");
+      if (!email || !password) {
+        errBox.textContent = "Please enter both email and password.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      errBox.classList.add("hidden");
+      btn.disabled = true; btn.textContent = "Signing in...";
+      try {
+        isDemoMode = false;
+        if (sb) {
+          const prevUid = activeUser ? activeUser.id : null;
+          const { data, error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          if (prevUid && prevUid !== data.user.id) {
+            state = defaultState(data.user.email || email);
+          }
+          activeUser = data.user;
+          await pullFromCloud();
+          state.profile.email = data.user.email || email;
+        } else {
+          activeUser = { id: "local_" + email.toLowerCase(), email };
+          state = loadLocalState(activeUser.id, email);
+        }
+        if (document.getElementById("rememberMe").checked) {
+          localStorage.setItem(sessionKeyFor(activeUser.id), "1");
+        } else {
+          sessionStorage.setItem(sessionKeyFor(activeUser.id), "1");
+        }
+        updateDemoBanner();
+        enterApp();
+        toast("Signed in successfully.");
+      } catch (err) {
+        errBox.textContent = err.message || "Unable to sign in. Check your credentials.";
+        errBox.classList.remove("hidden");
+      } finally {
+        btn.disabled = false; btn.textContent = "Sign In";
+      }
+    });
+
+    async function signOut() {
+      isRejectingAuth = true;
+      try {
+        const uid = activeUser && !isDemoMode ? activeUser.id : null;
+        if (sb && !isDemoMode) { try { await sb.auth.signOut(); } catch {} }
+        if (uid) {
+          localStorage.removeItem(sessionKeyFor(uid));
+          sessionStorage.removeItem(sessionKeyFor(uid));
+        }
+        isDemoMode = false;
+        activeUser = null;
+        state = defaultState();
+        updateDemoBanner();
+        document.getElementById("profileMenu").classList.add("hidden");
+        document.getElementById("loginPassword").value = "";
+        document.getElementById("appShell").classList.add("hidden");
+        document.getElementById("authScreen").classList.remove("hidden");
+      } finally {
+        isRejectingAuth = false;
+      }
+    }
+
+    function enterApp() {
+      state = normalizeState(state, activeUser?.email || "");
+      updateDemoBanner();
+      document.getElementById("authScreen").classList.add("hidden");
+      document.getElementById("appShell").classList.remove("hidden");
+      const activeYm = state.activeMonth || currentMonthStr();
+      document.getElementById("activeMonthPicker").value = activeYm;
+      syncMonthShortLabel(activeYm);
+      const p = activeYm.split("-").map(Number);
+      calYear = p[0]; calMonth = (p[1] || 1) - 1;
+      populateTxCategories();
+      renderAll();
+    }
+
+    function changeActiveMonth(ym) {
+      if (!ym) return;
+      state.activeMonth = ym;
+      syncMonthShortLabel(ym);
+      const p = ym.split("-").map(Number);
+      calYear = p[0]; calMonth = (p[1] || 1) - 1;
+      syncToCloud();
+      renderAll();
+    }
+
+    function openPage(page) {
+      currentPage = page;
+      document.querySelectorAll("main > section").forEach(sec => sec.classList.toggle("hidden", sec.id !== "page-" + page));
+      document.querySelectorAll("[data-page]").forEach(btn => btn.classList.toggle("active", btn.dataset.page === page));
+      toggleSidebar(false);
+      document.getElementById("profileMenu").classList.add("hidden");
+      renderAll();
+    }
+
+    /* ========= CALCULATIONS ========= */
+    function getWalletBalance(walletId) {
+      const wallets = Array.isArray(state.wallets) ? state.wallets : [];
+      const txs = Array.isArray(state.transactions) ? state.transactions : [];
+      const w = wallets.find(x => x.id === walletId);
+      let bal = w ? Number(w.openingBalance || 0) : 0;
+      txs.forEach(t => {
+        const amt = Number(t.amount || 0);
+        if (t.type === "Transfer") {
+          if (t.walletId === walletId) bal -= amt;
+          if (t.toWalletId === walletId) bal += amt;
+        } else if (t.walletId === walletId) {
+          bal += t.type === "Income" ? amt : -amt;
+        }
+      });
+      return bal;
+    }
+
+    function getMonthSummary(ym) {
+      const txs = (Array.isArray(state.transactions) ? state.transactions : []).filter(t => (t.date || "").startsWith(ym));
+      let income = 0, expenses = 0, investments = 0, debt = 0;
+      const expByCat = {};
+      txs.forEach(t => {
+        const amt = Number(t.amount || 0);
+        if (t.type === "Transfer") return;
+        if (t.type === "Income") income += amt;
+        else {
+          expenses += amt;
+          expByCat[t.category] = (expByCat[t.category] || 0) + amt;
+          if (t.category === "Investments") investments += amt;
+          if (t.category === "Debt Payments") debt += amt;
+        }
+      });
+      const remaining = income - expenses;
+      return { income, expenses, savings: Math.max(0, remaining), investments, debt, remaining, expByCat, txs };
+    }
+
+    function getRecentMonths(count) {
+      const base = (state.activeMonth || currentMonthStr()).split("-").map(Number);
+      const out = [];
+      for (let i = count - 1; i >= 0; i--) {
+        const d = new Date(base[0], base[1] - 1 - i, 1);
+        out.push({ ym: d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"), label: d.toLocaleDateString("en-US", { month: "short" }) });
+      }
+      return out;
+    }
+
+    /* ========= RENDERING ========= */
+    function renderAll() {
+      state = normalizeState(state, activeUser?.email || "");
+      renderProfileAndNotifications();
+      if (currentPage === "dashboard") renderDashboard();
+      if (currentPage === "transactions") renderTransactions();
+      if (currentPage === "wallets") renderWallets();
+      if (currentPage === "calendar") renderCalendar();
+      if (currentPage === "goals") renderGoals();
+      if (currentPage === "reports") renderReports();
+      if (currentPage === "setup") renderSetup();
+    }
+
+    function formatShortMonth(ym) {
+      if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return "Dec-26";
+      const [y, m] = ym.split("-").map(Number);
+      const d = new Date(y, (m || 1) - 1, 1);
+      const mon = d.toLocaleDateString("en-US", { month: "short" });
+      return `${mon}-${String(y).slice(-2)}`;
+    }
+    function syncMonthShortLabel(ym) {
+      const lbl = document.getElementById("activeMonthShortLabel");
+      if (lbl) lbl.textContent = formatShortMonth(ym || state.activeMonth || currentMonthStr());
+    }
+    function renderProfileAndNotifications() {
+      const name = state.profile.name || "Bussola User";
+      document.getElementById("menuProfileName").textContent = name;
+      document.getElementById("menuProfileEmail").textContent = state.profile.email || "-";
+      document.getElementById("profileShortName").textContent = name.split(" ")[0];
+      document.getElementById("avatarInitial").childNodes[0].textContent = name.charAt(0).toUpperCase();
+      syncMonthShortLabel(state.activeMonth || currentMonthStr());
+
+      const ym = state.activeMonth || currentMonthStr();
+      const s = getMonthSummary(ym);
+      const goal = Number(state.monthlyGoal || 0);
+      const notifs = [];
+      if (goal > 0 && s.savings >= goal) {
+        notifs.push({ title: "Monthly Goal Achieved!", body: `You saved ${fmtIDR(s.savings)} vs target ${fmtIDR(goal)} for ${ym}.` });
+      }
+      document.getElementById("notifDot").classList.toggle("hidden", notifs.length === 0);
+      document.getElementById("notifList").innerHTML = notifs.length
+        ? notifs.map(n => `<div class="notif-item"><strong>${esc(n.title)}</strong>${esc(n.body)}</div>`).join("")
+        : `<div class="muted small">No new notifications.</div>`;
+    }
+
+    function renderDashboard() {
+      const ym = state.activeMonth || currentMonthStr();
+      const s = getMonthSummary(ym);
+
+      const kpis = [
+        { label: "Total Income", val: s.income, cls: "rose", icon: '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>' },
+        { label: "Total Expenses", val: s.expenses, cls: "sage", icon: '<path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2z"/>' },
+        { label: "Total Savings", val: s.savings, cls: "rose", icon: '<path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/>' },
+        { label: "Total Investments", val: s.investments, cls: "sage", icon: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>' },
+        { label: "Total Debt Payments", val: s.debt, cls: "rose", icon: '<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>' },
+        { label: "Remaining Balance", val: s.remaining, cls: "sage", icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>' }
+      ];
+      document.getElementById("kpiGrid").innerHTML = kpis.map(k => `
+        <div class="kpi-card">
+          <div class="kpi-icon ${k.cls}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">${k.icon}</svg></div>
+          <div class="kpi-label">${esc(k.label)}</div>
+          <div class="kpi-value">${fmtIDR(k.val)}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("donutTotalText").textContent = fmtIDR(s.expenses);
+      const catEntries = Object.entries(s.expByCat).sort((a, b) => b[1] - a[1]);
+
+      document.getElementById("donutLegendList").innerHTML = catEntries.length
+        ? catEntries.map(([cat, amt], i) => {
+            const pct = s.expenses > 0 ? ((amt / s.expenses) * 100).toFixed(1) : "0.0";
+            return `<div class="donut-leg-row">
+              <div class="leg-name"><span class="cat-dot" style="background:${PALETTE[i % PALETTE.length]}"></span><span>${esc(cat)}</span></div>
+              <strong class="num">${fmtIDR(amt)}</strong>
+              <span class="muted num">${pct}%</span>
+            </div>`;
+          }).join("")
+        : `<div class="empty-state">No expenses recorded for this month yet.</div>`;
+
+      const top5 = catEntries.slice(0, 5);
+      document.getElementById("topCategoriesList").innerHTML = top5.length
+        ? top5.map(([cat, amt], i) => {
+            const pct = s.expenses > 0 ? Math.round((amt / s.expenses) * 100) : 0;
+            return `<div class="cat-mini-row">
+              <div class="cat-mini-left"><span class="cat-dot" style="background:${PALETTE[i % PALETTE.length]}"></span><span>${esc(cat)}</span></div>
+              <div class="cat-mini-right"><strong>${fmtIDR(amt)}</strong><span class="muted">${pct}%</span></div>
+            </div>`;
+          }).join("")
+        : `<div class="empty-state">No expenses recorded for this month yet.</div>`;
+
+      const months = getRecentMonths(6);
+      const expVals = months.map(m => getMonthSummary(m.ym).expenses);
+      const avgExp = expVals.reduce((a, b) => a + b, 0) / Math.max(1, expVals.length);
+      document.getElementById("avgMonthlyExp").textContent = fmtIDR(avgExp);
+
+      const curE = expVals[expVals.length - 1] || 0;
+      const prevE = expVals[expVals.length - 2] || 0;
+      const momEl = document.getElementById("momCompare");
+      if (prevE > 0) {
+        const diffPct = (((curE - prevE) / prevE) * 100).toFixed(1);
+        const arrow = curE <= prevE ? "↓" : "↑";
+        momEl.textContent = `${arrow} ${Math.abs(diffPct)}%`;
+        momEl.style.color = curE <= prevE ? "var(--sage-dark)" : "var(--rose-dark)";
+      } else {
+        momEl.textContent = "—";
+        momEl.style.color = "var(--muted)";
+      }
+
+      document.getElementById("dashWalletStrip").innerHTML = state.wallets.map(w => `
+        <div style="padding:12px 14px;background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <strong style="display:block;font-size:13.5px;">${esc(w.name)}</strong>
+            <span class="muted small">${esc(w.type)}${w.bank ? " &bull; " + esc(w.bank) : ""}</span>
+          </div>
+          <strong class="num">${fmtIDR(getWalletBalance(w.id))}</strong>
+        </div>
+      `).join("");
+
+      drawDashboardCharts(catEntries, months, expVals);
+    }
+
+    function drawDashboardCharts(catEntries, months, expVals) {
+      if (typeof Chart === "undefined") return;
+      const isDark = theme === "dark";
+      const textCol = isDark ? "#f2ede4" : "#3d4137";
+      const mutedCol = isDark ? "#b8beaf" : "#6e7266";
+      const gridCol = isDark ? "rgba(255,255,255,0.08)" : "rgba(63,67,58,0.08)";
+
+      const dEl = document.getElementById("donutChart");
+      if (charts.donut) charts.donut.destroy();
+      charts.donut = new Chart(dEl, {
+        type: "doughnut",
+        data: {
+          labels: catEntries.length ? catEntries.map(c => c[0]) : ["No Expenses"],
+          datasets: [{
+            data: catEntries.length ? catEntries.map(c => c[1]) : [1],
+            backgroundColor: catEntries.length ? catEntries.map((_, i) => PALETTE[i % PALETTE.length]) : [gridCol],
+            borderWidth: 2,
+            borderColor: isDark ? "#262b23" : "#fffcf7"
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "65%",
+          plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => `${c.label}: ${fmtIDR(c.raw)}` } } }
+        }
+      });
+
+      const budgetBase = Number(state.monthlyBudget || 7000000);
+      const tEl = document.getElementById("trendChart");
+      if (charts.trend) charts.trend.destroy();
+      charts.trend = new Chart(tEl, {
+        type: "bar",
+        data: {
+          labels: months.map(m => m.label),
+          datasets: [
+            { label: "Budget", data: months.map(() => budgetBase), backgroundColor: "#e6b8bc", borderRadius: 5, barPercentage: 0.78, categoryPercentage: 0.65 },
+            { label: "Actual", data: expVals, backgroundColor: "#94a585", borderRadius: 5, barPercentage: 0.78, categoryPercentage: 0.65 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: "top", labels: { color: textCol, boxWidth: 12, font: { size: 12 } } },
+            tooltip: { callbacks: { label: c => `${c.dataset.label}: ${fmtIDR(c.raw)}` } }
+          },
+          scales: {
+            x: { ticks: { color: mutedCol }, grid: { display: false } },
+            y: { beginAtZero: true, ticks: { color: mutedCol, callback: v => (v / 1000000).toFixed(1) + "M" }, grid: { color: gridCol } }
+          }
+        }
+      });
+
+      const aEl = document.getElementById("monthlyAnalyticsChart");
+      if (charts.monthlyAna) charts.monthlyAna.destroy();
+      charts.monthlyAna = new Chart(aEl, {
+        type: "bar",
+        data: {
+          labels: months.map(m => m.label),
+          datasets: [
+            { label: "Income", data: months.map(m => getMonthSummary(m.ym).income), backgroundColor: "#94a585", borderRadius: 6 },
+            { label: "Expenses", data: months.map(m => getMonthSummary(m.ym).expenses), backgroundColor: "#df9ea3", borderRadius: 6 },
+            { label: "Investment", data: months.map(m => getMonthSummary(m.ym).investments), backgroundColor: "#c8b39a", borderRadius: 6 },
+            { label: "Debt Payments", data: months.map(m => getMonthSummary(m.ym).debt), backgroundColor: "#7a8c6b", borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: textCol } }, tooltip: { callbacks: { label: c => `${c.dataset.label}: ${fmtIDR(c.raw)}` } } },
+          scales: {
+            x: { ticks: { color: mutedCol }, grid: { display: false } },
+            y: { beginAtZero: true, ticks: { color: mutedCol, callback: v => (v / 1000000).toFixed(1) + "M" }, grid: { color: gridCol } }
+          }
+        }
+      });
+    }
+
+    /* ========= TRANSACTIONS ========= */
+    function isApCategory(cat) {
+      return cat === "Account Payable (AP)" || cat === "Debt Payments" || cat === "Account Payable";
+    }
+    function isArCategory(cat) {
+      return cat === "Account Receivable (AR)" || cat === "Account Receivable";
+    }
+    function getApBills() {
+      const txs = Array.isArray(state.transactions) ? state.transactions : [];
+      const apTxs = txs.filter(t => t.type === "Expenses" && isApCategory(t.category));
+      return apTxs.map(ap => {
+        const paid = txs
+          .filter(ar => ar.type === "Income" && isArCategory(ar.category) && ar.linkedApId === ap.id)
+          .reduce((sum, ar) => sum + Number(ar.amount || 0), 0);
+        const total = Number(ap.amount || 0);
+        const remaining = Math.max(0, total - paid);
+        const status = remaining === 0 ? "Paid" : (paid > 0 ? "Partial" : "Unpaid");
+        return { ...ap, total, paid, remaining, status };
+      }).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    }
+    function handleTxCategoryChange() {
+      const type = document.getElementById("txType").value;
+      const cat = document.getElementById("txCategory").value;
+      const grp = document.getElementById("txLinkedApGroup");
+      const sel = document.getElementById("txLinkedAp");
+      if (type === "Income" && isArCategory(cat)) {
+        const bills = getApBills();
+        const prev = sel.value || "";
+        sel.innerHTML = `<option value="">— Not linked to an AP bill —</option>` +
+          bills.map(b => `<option value="${esc(b.id)}">${esc(b.date)} &bull; ${esc(b.description)} (Remaining: ${fmtIDR(b.remaining)})</option>`).join("");
+        if (bills.some(b => b.id === prev)) sel.value = prev;
+        grp.classList.remove("hidden");
+      } else {
+        grp.classList.add("hidden");
+        sel.value = "";
+      }
+    }
+    function renderApTracker() {
+      const wrap = document.getElementById("apTrackerTableWrap");
+      const badge = document.getElementById("apTotalRemainingBadge");
+      if (!wrap || !badge) return;
+      const bills = getApBills();
+      const totalRem = bills.reduce((sum, b) => sum + b.remaining, 0);
+      badge.textContent = "Remaining AP: " + fmtIDR(totalRem);
+      if (!bills.length) {
+        wrap.innerHTML = `<div class="empty-state">No AP bills recorded yet (Expenses &rarr; Account Payable / Debt Payments).</div>`;
+        return;
+      }
+      wrap.innerHTML = `<table><thead><tr><th>Date</th><th>AP Bill</th><th>Category</th><th class="num">Total AP</th><th class="num">AR Deducted</th><th class="num">Remaining</th><th>Status</th></tr></thead><tbody>` +
+        bills.map(b => {
+          const pillCls = b.status === "Paid" ? "pill-income" : (b.status === "Partial" ? "pill-neutral" : "pill-expense");
+          return `<tr>
+            <td>${esc(b.date)}</td>
+            <td><strong>${esc(b.description)}</strong></td>
+            <td>${esc(b.category)}</td>
+            <td class="num">${fmtIDR(b.total)}</td>
+            <td class="num">${fmtIDR(b.paid)}</td>
+            <td class="num"><strong>${fmtIDR(b.remaining)}</strong></td>
+            <td><span class="pill ${pillCls}">${esc(b.status)}</span></td>
+          </tr>`;
+        }).join("") +
+        `</tbody></table>`;
+    }
+
+    function populateTxCategories() {
+      const type = document.getElementById("txType").value;
+      const list = type === "Income" ? INCOME_CATEGORIES : (type === "Transfer" ? ["Wallet Transfer"] : EXPENSE_CATEGORIES);
+      document.getElementById("txCategory").innerHTML = list.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      const toGrp = document.getElementById("txToWalletGroup");
+      if (toGrp) toGrp.classList.toggle("hidden", type !== "Transfer");
+
+      const allCats = [...new Set([...INCOME_CATEGORIES, ...EXPENSE_CATEGORIES])];
+      const fCat = document.getElementById("txFilterCat");
+      const prevCat = fCat.value || "all";
+      fCat.innerHTML = `<option value="all">All Categories</option>` + allCats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      fCat.value = allCats.includes(prevCat) ? prevCat : "all";
+
+      const wallets = Array.isArray(state.wallets) ? state.wallets : [];
+      const wOpts = wallets.map(w => `<option value="${esc(w.id)}">${esc(w.name)}</option>`).join("");
+      document.getElementById("txWallet").innerHTML = wOpts;
+      const toWSel = document.getElementById("txToWallet");
+      if (toWSel) {
+        const prevTo = toWSel.value;
+        toWSel.innerHTML = wOpts;
+        if (wallets.some(w => w.id === prevTo)) toWSel.value = prevTo;
+        else if (wallets.length > 1) toWSel.value = wallets[1].id;
+      }
+      const fW = document.getElementById("txFilterWallet");
+      const prevW = fW.value || "all";
+      fW.innerHTML = `<option value="all">All Wallets</option>` + wOpts;
+      fW.value = wallets.some(w => w.id === prevW) ? prevW : "all";
+
+      if (!document.getElementById("txDate").value) document.getElementById("txDate").value = new Date().toISOString().slice(0, 10);
+      handleTxCategoryChange();
+    }
+
+    document.getElementById("txForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("txEditId").value;
+      const type = document.getElementById("txType").value;
+      const date = document.getElementById("txDate").value;
+      const amount = Number(document.getElementById("txAmount").value);
+      const category = document.getElementById("txCategory").value;
+      const walletId = document.getElementById("txWallet").value;
+      const method = document.getElementById("txMethod").value;
+      const description = document.getElementById("txDesc").value.trim();
+      const linkedApId = (type === "Income" && isArCategory(category)) ? (document.getElementById("txLinkedAp").value || "") : "";
+      const toWalletId = type === "Transfer" ? (document.getElementById("txToWallet").value || "") : "";
+
+      if (!date || !description || !category || !walletId || !amount || amount <= 0) {
+        toast("Please complete all fields with a positive amount.", "error");
+        return;
+      }
+      if (type === "Transfer" && (!toWalletId || toWalletId === walletId)) {
+        toast("Please select a different destination wallet for Transfer.", "error");
+        return;
+      }
+
+      if (editId) {
+        const idx = state.transactions.findIndex(t => t.id === editId);
+        if (idx >= 0) state.transactions[idx] = { id: editId, type, date, amount, category, walletId, toWalletId, method, description, linkedApId };
+        cancelEditTx();
+        toast("Transaction updated.");
+      } else {
+        state.transactions.push({ id: "t_" + Date.now(), type, date, amount, category, walletId, toWalletId, method, description, linkedApId });
+        document.getElementById("txAmount").value = "";
+        document.getElementById("txDesc").value = "";
+        document.getElementById("txLinkedAp").value = "";
+        toast(linkedApId ? "AR recorded & automatically deducted from the linked AP bill." : "Transaction added.");
+      }
+      syncToCloud();
+      renderAll();
+    });
+
+    function editTx(id) {
+      const t = state.transactions.find(x => x.id === id);
+      if (!t) return;
+      document.getElementById("txEditId").value = t.id;
+      document.getElementById("txType").value = t.type;
+      populateTxCategories();
+      document.getElementById("txDate").value = t.date;
+      document.getElementById("txAmount").value = t.amount;
+      document.getElementById("txCategory").value = t.category;
+      handleTxCategoryChange();
+      if (t.linkedApId) document.getElementById("txLinkedAp").value = t.linkedApId;
+      document.getElementById("txWallet").value = t.walletId;
+      if (t.toWalletId && document.getElementById("txToWallet")) document.getElementById("txToWallet").value = t.toWalletId;
+      document.getElementById("txMethod").value = t.method;
+      document.getElementById("txDesc").value = t.description;
+      document.getElementById("txFormTitle").textContent = "Edit Transaction";
+      document.getElementById("txSubmitBtn").textContent = "Update Transaction";
+      document.getElementById("txCancelEditBtn").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function cancelEditTx() {
+      document.getElementById("txEditId").value = "";
+      document.getElementById("txFormTitle").textContent = "Add Transaction";
+      document.getElementById("txSubmitBtn").textContent = "Save Transaction";
+      document.getElementById("txCancelEditBtn").classList.add("hidden");
+      document.getElementById("txForm").reset();
+      populateTxCategories();
+    }
+
+    function deleteTx(id) {
+      openConfirm("Delete Transaction", "Are you sure you want to remove this transaction?", () => {
+        state.transactions = state.transactions.filter(t => t.id !== id);
+        syncToCloud();
+        renderAll();
+        toast("Transaction deleted.");
+      });
+    }
+
+    function renderTransactions() {
+      populateTxCategories();
+      renderApTracker();
+      const q = (document.getElementById("txSearch").value || "").trim().toLowerCase();
+      const fType = document.getElementById("txFilterType").value;
+      const fCat = document.getElementById("txFilterCat").value;
+      const fW = document.getElementById("txFilterWallet").value;
+      const fM = document.getElementById("txFilterMonth").value;
+
+      const rows = state.transactions.filter(t => {
+        if (fType !== "all" && t.type !== fType) return false;
+        if (fCat !== "all" && t.category !== fCat) return false;
+        if (fW !== "all" && t.walletId !== fW) return false;
+        if (fM && !(t.date || "").startsWith(fM)) return false;
+        if (q && !(t.description + " " + t.category).toLowerCase().includes(q)) return false;
+        return true;
+      }).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
+      const wName = id => (state.wallets.find(w => w.id === id) || {}).name || "Unknown";
+      if (!rows.length) {
+        const empty = `<div class="empty-state">No transactions found.</div>`;
+        document.getElementById("txTableWrap").innerHTML = empty;
+        document.getElementById("txCardsMobile").innerHTML = empty;
+        return;
+      }
+
+      document.getElementById("txTableWrap").innerHTML = `
+        <table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Wallet</th><th>Method</th><th class="num">Amount</th><th>Type</th><th>Actions</th></tr></thead><tbody>
+        ${rows.map(t => `<tr>
+          <td>${esc(t.date)}</td><td><strong>${esc(t.description)}</strong></td><td>${esc(t.category)}</td><td>${t.type === "Transfer" ? esc(wName(t.walletId)) + " &rarr; " + esc(wName(t.toWalletId)) : esc(wName(t.walletId))}</td><td>${esc(t.method)}</td>
+          <td class="num"><strong>${fmtIDR(t.amount)}</strong></td>
+          <td><span class="pill ${t.type === "Income" ? "pill-income" : (t.type === "Transfer" ? "pill-neutral" : "pill-expense")}">${esc(t.type)}</span></td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="btn-soft" style="min-height:34px;padding:4px 10px;font-size:12.5px;" onclick="editTx('${esc(t.id)}')">Edit</button>
+            <button type="button" class="btn-danger" style="min-height:34px;padding:4px 10px;font-size:12.5px;" onclick="deleteTx('${esc(t.id)}')">Delete</button>
+          </td></tr>`).join("")}
+        </tbody></table>`;
+
+      document.getElementById("txCardsMobile").innerHTML = rows.map(t => `
+        <div class="tx-m-card">
+          <div class="row"><strong>${esc(t.description)}</strong><span class="pill ${t.type === "Income" ? "pill-income" : (t.type === "Transfer" ? "pill-neutral" : "pill-expense")}">${esc(t.type)}</span></div>
+          <div class="row small muted"><span>${esc(t.date)} &bull; ${esc(t.category)}</span><span>${t.type === "Transfer" ? esc(wName(t.walletId)) + " &rarr; " + esc(wName(t.toWalletId)) : esc(wName(t.walletId))}</span></div>
+          <div class="row" style="margin-top:4px;"><strong class="num">${fmtIDR(t.amount)}</strong>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn-soft" style="min-height:36px;padding:4px 10px;font-size:12.5px;" onclick="editTx('${esc(t.id)}')">Edit</button>
+              <button type="button" class="btn-danger" style="min-height:36px;padding:4px 10px;font-size:12.5px;" onclick="deleteTx('${esc(t.id)}')">Delete</button>
+            </div>
+          </div>
+        </div>`).join("");
+    }
+
+    /* ========= WALLETS ========= */
+    function toggleBankField() {
+      const wType = document.getElementById("wType").value;
+      const grp = document.getElementById("wBankGroup");
+      const lbl = document.getElementById("wBankLabel");
+      const sel = document.getElementById("wBank");
+      if (wType === "Cash") {
+        grp.classList.add("hidden");
+        return;
+      }
+      grp.classList.remove("hidden");
+      if (wType === "E-Wallet") {
+        lbl.textContent = "E-Wallet Provider";
+        sel.innerHTML = EWALLET_OPTIONS.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join("");
+      } else {
+        lbl.textContent = "Bank";
+        sel.innerHTML = BANK_OPTIONS.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join("");
+      }
+    }
+
+    document.getElementById("walletForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.wallets = Array.isArray(state.wallets) ? state.wallets : [];
+      const name = document.getElementById("wName").value.trim();
+      const type = document.getElementById("wType").value;
+      const bank = type === "Cash" ? "" : document.getElementById("wBank").value;
+      const openingBalance = Number(document.getElementById("wInitBal").value || 0);
+      if (!name || openingBalance < 0) { toast("Please enter a valid wallet name and non-negative balance.", "error"); return; }
+      state.wallets.push({ id: "w_" + Date.now(), name, type, bank, openingBalance });
+      e.target.reset(); toggleBankField(); syncToCloud(); renderAll(); toast("Wallet added.");
+    });
+
+    function deleteWallet(id) {
+      if (state.wallets.length <= 1) { toast("At least one wallet is required. Add another wallet first before deleting.", "error"); return; }
+      openConfirm("Delete Wallet", "Transactions linked to this wallet will remain in history. Continue?", () => {
+        state.wallets = state.wallets.filter(w => w.id !== id);
+        syncToCloud(); renderAll(); toast("Wallet removed.");
+      });
+    }
+
+    function renderWallets() {
+      const wallets = Array.isArray(state.wallets) ? state.wallets : [];
+      document.getElementById("walletsGrid").innerHTML = wallets.map(w => `
+        <div class="wallet-card">
+          <div class="row"><div><h3 style="font-size:22px;">${esc(w.name)}</h3><div class="muted small">${esc(w.type)}${w.bank ? " &bull; " + esc(w.bank) : ""}</div></div>
+          <button type="button" class="btn-danger" onclick="deleteWallet('${esc(w.id)}')">Delete</button></div>
+          <div class="wallet-bal">${fmtIDR(getWalletBalance(w.id))}</div>
+          <div class="muted small">Opening balance: ${fmtIDR(w.openingBalance)}</div>
+        </div>`).join("");
+    }
+
+    /* ========= CALENDAR ========= */
+    function shiftCalendarMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const dows = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      document.getElementById("calDowRow").innerHTML = dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
+      const first = new Date(calYear, calMonth, 1);
+      document.getElementById("calLabel").textContent = first.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      let html = "";
+      for (let i = 0; i < first.getDay(); i++) html += `<div class="cal-cell empty"></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = calYear + "-" + String(calMonth + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+        const dayTxs = state.transactions.filter(t => t.date === iso);
+        const hasInc = dayTxs.some(t => t.type === "Income");
+        const hasExp = dayTxs.some(t => t.type === "Expenses" && t.category !== "Debt Payments");
+        const hasDebt = dayTxs.some(t => t.category === "Debt Payments");
+        html += `<button type="button" class="cal-cell ${selectedCalDate === iso ? "selected" : ""}" onclick="selectCalDate('${iso}')">
+          <span class="cal-num">${d}</span>
+          <div class="cal-dots">${hasInc ? `<span class="cal-tag pill-income">In</span>` : ""}${hasExp ? `<span class="cal-tag pill-expense">Ex</span>` : ""}${hasDebt ? `<span class="cal-tag pill-neutral">Db</span>` : ""}</div>
+        </button>`;
+      }
+      document.getElementById("calDaysGrid").innerHTML = html;
+      renderCalDetail();
+    }
+    function selectCalDate(iso) { selectedCalDate = iso; renderCalendar(); }
+    function renderCalDetail() {
+      const title = document.getElementById("calDetailTitle");
+      const body = document.getElementById("calDetailBody");
+      if (!selectedCalDate) { title.textContent = "Activity Details"; body.textContent = "Select a date on the calendar to view transactions."; return; }
+      title.textContent = "Activity on " + selectedCalDate;
+      const txs = state.transactions.filter(t => t.date === selectedCalDate);
+      body.innerHTML = txs.length
+        ? txs.map(t => `<div class="row" style="padding:8px 0;border-bottom:1px solid var(--border);"><div><strong>${esc(t.description)}</strong><div class="small muted">${esc(t.category)} &bull; ${esc(t.method)}</div></div><strong class="num">${t.type === "Income" ? "+" : "-"}${fmtIDR(t.amount)}</strong></div>`).join("")
+        : `<div class="empty-state">No recorded activity on this date.</div>`;
+    }
+
+    /* ========= GOALS ========= */
+    document.getElementById("goalForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const rawGoal = document.getElementById("goalTargetInput").value.trim(); const target = rawGoal === "" ? 0 : Number(rawGoal);
+      if (isNaN(target) || target < 0) { toast("Please enter a valid target amount.", "error"); return; }
+      state.monthlyGoal = target; syncToCloud(); renderAll(); toast("Monthly savings goal updated.");
+    });
+    function renderGoals() {
+      const ym = state.activeMonth || currentMonthStr();
+      const s = getMonthSummary(ym);
+      const goal = Number(state.monthlyGoal || 0);
+      document.getElementById("goalTargetInput").value = goal > 0 ? goal : "";
+      const pct = goal > 0 ? Math.min(100, Math.round((s.savings / goal) * 100)) : 0;
+      const achieved = goal > 0 && s.savings >= goal;
+      document.getElementById("goalStatusCard").innerHTML = `
+        <div class="card-head"><span class="card-title">Progress for ${esc(ym)}</span><span class="pill ${achieved ? "pill-income" : "pill-expense"}">${achieved ? "Target Achieved" : pct + "%"}</span></div>
+        <div style="font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;margin-bottom:4px;">${fmtIDR(s.savings)}</div>
+        <div class="muted small" style="margin-bottom:14px;">Target: ${fmtIDR(goal)} &bull; Remaining: ${fmtIDR(Math.max(0, goal - s.savings))}</div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+        <p class="small muted" style="margin:12px 0 0;">${achieved ? "Congratulations! Your achievement notification is now visible in Profile → Notifications." : "Keep saving intentionally to reach your monthly goal."}</p>`;
+    }
+
+    /* ========= REPORTS ========= */
+    function renderReports() {
+      const allCats = [...new Set([...INCOME_CATEGORIES, ...EXPENSE_CATEGORIES])];
+      const catSel = document.getElementById("repCategory");
+      const prev = catSel.value || "all";
+      catSel.innerHTML = `<option value="all">All Categories</option>` + allCats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      catSel.value = allCats.includes(prev) ? prev : "all";
+
+      const start = document.getElementById("repStart").value;
+      const end = document.getElementById("repEnd").value;
+      const catFilter = catSel.value;
+      const filtered = state.transactions.filter(t => (!start || t.date >= start) && (!end || t.date <= end) && (catFilter === "all" || t.category === catFilter));
+
+      const expMap = {}; let expTotal = 0;
+      filtered.filter(t => t.type === "Expenses").forEach(t => { expMap[t.category] = (expMap[t.category] || 0) + Number(t.amount || 0); expTotal += Number(t.amount || 0); });
+      const entries = Object.entries(expMap).sort((a, b) => b[1] - a[1]);
+      document.getElementById("repCatTableWrap").innerHTML = entries.length
+        ? `<table><thead><tr><th>Category</th><th class="num">Amount</th><th class="num">Share</th></tr></thead><tbody>${entries.map(([c, a]) => `<tr><td>${esc(c)}</td><td class="num">${fmtIDR(a)}</td><td class="num">${expTotal ? ((a / expTotal) * 100).toFixed(1) : 0}%</td></tr>`).join("")}</tbody></table>`
+        : `<div class="empty-state">No expenses in selected range.</div>`;
+
+      document.getElementById("repWalletTableWrap").innerHTML = `<table><thead><tr><th>Wallet</th><th>Type</th><th>Bank</th><th class="num">Balance</th></tr></thead><tbody>${state.wallets.map(w => `<tr><td><strong>${esc(w.name)}</strong></td><td>${esc(w.type)}</td><td>${esc(w.bank || "-")}</td><td class="num"><strong>${fmtIDR(getWalletBalance(w.id))}</strong></td></tr>`).join("")}</tbody></table>`;
+
+      const months = getRecentMonths(6);
+      const mData = months.map(m => ({ label: m.label, ...getMonthSummary(m.ym) }));
+      document.getElementById("repMonthlyTableWrap").innerHTML = `<table><thead><tr><th>Month</th><th class="num">Income</th><th class="num">Expenses</th><th class="num">Investment</th><th class="num">Debt Payments</th><th class="num">Net</th></tr></thead><tbody>${mData.map(m => `<tr><td><strong>${esc(m.label)}</strong></td><td class="num">${fmtIDR(m.income)}</td><td class="num">${fmtIDR(m.expenses)}</td><td class="num">${fmtIDR(m.investments)}</td><td class="num">${fmtIDR(m.debt)}</td><td class="num"><strong>${fmtIDR(m.remaining)}</strong></td></tr>`).join("")}</tbody></table>`;
+
+      if (typeof Chart !== "undefined") {
+        const isDark = theme === "dark";
+        const ctx = document.getElementById("repMonthlyChart");
+        if (charts.repMonthly) charts.repMonthly.destroy();
+        charts.repMonthly = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: mData.map(m => m.label),
+            datasets: [
+              { label: "Income", data: mData.map(m => m.income), backgroundColor: "#94a585", borderRadius: 6 },
+              { label: "Expenses", data: mData.map(m => m.expenses), backgroundColor: "#df9ea3", borderRadius: 6 },
+              { label: "Investment", data: mData.map(m => m.investments), backgroundColor: "#c8b39a", borderRadius: 6 },
+              { label: "Debt", data: mData.map(m => m.debt), backgroundColor: "#7a8c6b", borderRadius: 6 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: isDark ? "#f2ede4" : "#3d4137" } }, tooltip: { callbacks: { label: c => `${c.dataset.label}: ${fmtIDR(c.raw)}` } } },
+            scales: { x: { ticks: { color: isDark ? "#b8beaf" : "#6e7266" }, grid: { display: false } }, y: { beginAtZero: true, ticks: { color: isDark ? "#b8beaf" : "#6e7266", callback: v => (v / 1000000).toFixed(1) + "M" } } }
+          }
+        });
+      }
+    }
+
+    function exportReportsCSV() {
+      const headers = ["Date", "Description", "Type", "Category", "Wallet", "Method", "Amount_IDR"];
+      const wName = id => (state.wallets.find(w => w.id === id) || {}).name || "";
+      const lines = [headers.join(",")];
+      state.transactions.forEach(t => {
+        lines.push([t.date, `"${String(t.description).replace(/"/g, '""')}"`, t.type, `"${String(t.category).replace(/"/g, '""')}"`, `"${String(wName(t.walletId)).replace(/"/g, '""')}"`, `"${String(t.method).replace(/"/g, '""')}"`, t.amount].join(","));
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `bussola-report-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+      toast("CSV report downloaded.");
+    }
+
+    function exportDashboardPDF() {
+      const ym = state.activeMonth || currentMonthStr();
+      const meta = document.getElementById("printPdfMeta");
+      if (meta) {
+        meta.textContent = `Period: ${ym}  |  Generated: ${new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}  |  Account: ${state.profile.name || "Bussola User"}`;
+      }
+      renderDashboard();
+      document.body.classList.add("print-dashboard");
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => {
+          document.body.classList.remove("print-dashboard");
+          if (currentPage === "reports") renderReports();
+        }, 300);
+      }, 250);
+    }
+
+    function exportReportsExcel() {
+      if (typeof XLSX === "undefined") {
+        toast("Excel library is still loading. Please try again in a moment.", "error");
+        return;
+      }
+
+      const wb = XLSX.utils.book_new();
+      const wName = id => (state.wallets.find(w => w.id === id) || {}).name || "Unknown";
+
+      // Sheet 1: Summary (with live Excel formulas referencing Transactions)
+      const months = getRecentMonths(6);
+      const summaryData = [
+        ["Bussola Financial Planner — 6-Month Summary"],
+        ["Generated", new Date().toISOString().slice(0, 10)],
+        [],
+        ["Month", "Income (IDR)", "Expenses (IDR)", "Investments (IDR)", "Debt Payments (IDR)", "Net Balance (IDR)"]
+      ];
+      months.forEach((m, i) => {
+        const s = getMonthSummary(m.ym);
+        const r = 5 + i;
+        summaryData.push([
+          `${m.label} (${m.ym})`,
+          s.income,
+          s.expenses,
+          s.investments,
+          s.debt,
+          { f: `B${r}-C${r}` }
+        ]);
+      });
+      const lastSumRow = 4 + months.length;
+      summaryData.push([
+        "TOTAL",
+        { f: `SUM(B5:B${lastSumRow})` },
+        { f: `SUM(C5:C${lastSumRow})` },
+        { f: `SUM(D5:D${lastSumRow})` },
+        { f: `SUM(E5:E${lastSumRow})` },
+        { f: `SUM(F5:F${lastSumRow})` }
+      ]);
+      const wsSummary = XLSX.utils.aoa_to_sheet(summaryData);
+      wsSummary["!cols"] = [{ wch: 20 }, { wch: 16 }, { wch: 16 }, { wch: 18 }, { wch: 18 }, { wch: 18 }];
+      for (let r = 5; r <= lastSumRow + 1; r++) {
+        ["B", "C", "D", "E", "F"].forEach(col => {
+          const cell = wsSummary[col + r];
+          if (cell) cell.z = '#,##0';
+        });
+      }
+      wsSummary["!autofilter"] = { ref: `A4:F${lastSumRow}` };
+      XLSX.utils.book_append_sheet(wb, wsSummary, "Summary");
+
+      // Sheet 2: Transactions (clean tabular layout for easy PivotTables & SUMIFS)
+      const txRows = [...state.transactions]
+        .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
+        .map(t => ({
+          Date: t.date,
+          Month: (t.date || "").slice(0, 7),
+          Description: t.description,
+          Type: t.type,
+          Category: t.category,
+          Wallet: wName(t.walletId),
+          Payment_Method: t.method,
+          Amount_IDR: Number(t.amount || 0),
+          Signed_Amount_IDR: t.type === "Income" ? Number(t.amount || 0) : -Number(t.amount || 0),
+          Linked_AP_ID: t.linkedApId || ""
+        }));
+      const wsTx = XLSX.utils.json_to_sheet(txRows.length ? txRows : [{ Date: "", Month: "", Description: "", Type: "", Category: "", Wallet: "", Payment_Method: "", Amount_IDR: 0, Signed_Amount_IDR: 0, Linked_AP_ID: "" }]);
+      wsTx["!cols"] = [{ wch: 12 }, { wch: 10 }, { wch: 28 }, { wch: 10 }, { wch: 22 }, { wch: 18 }, { wch: 16 }, { wch: 15 }, { wch: 18 }, { wch: 18 }];
+      for (let r = 2; r <= txRows.length + 1; r++) {
+        if (wsTx["H" + r]) wsTx["H" + r].z = '#,##0';
+        if (wsTx["I" + r]) wsTx["I" + r].z = '#,##0';
+      }
+      wsTx["!autofilter"] = { ref: `A1:J${Math.max(2, txRows.length + 1)}` };
+      XLSX.utils.book_append_sheet(wb, wsTx, "Transactions");
+
+      // Sheet 3: Wallets (with SUMIFS-friendly numeric columns & formula for Total)
+      const walletData = [
+        ["Wallet Name", "Type", "Bank / Provider", "Opening Balance (IDR)", "Current Balance (IDR)"]
+      ];
+      state.wallets.forEach((w, i) => {
+        const r = 2 + i;
+        walletData.push([
+          w.name,
+          w.type,
+          w.bank || "-",
+          Number(w.openingBalance || 0),
+          { f: `D${r}+SUMIFS(Transactions!$I$2:$I$${Math.max(2, txRows.length + 1)},Transactions!$F$2:$F$${Math.max(2, txRows.length + 1)},A${r})` }
+        ]);
+      });
+      const lastWRow = 1 + state.wallets.length;
+      walletData.push([
+        "TOTAL",
+        "",
+        "",
+        { f: `SUM(D2:D${lastWRow})` },
+        { f: `SUM(E2:E${lastWRow})` }
+      ]);
+      const wsWallets = XLSX.utils.aoa_to_sheet(walletData);
+      wsWallets["!cols"] = [{ wch: 22 }, { wch: 14 }, { wch: 18 }, { wch: 20 }, { wch: 20 }];
+      for (let r = 2; r <= lastWRow + 1; r++) {
+        if (wsWallets["D" + r]) wsWallets["D" + r].z = '#,##0';
+        if (wsWallets["E" + r]) wsWallets["E" + r].z = '#,##0';
+      }
+      wsWallets["!autofilter"] = { ref: `A1:E${lastWRow}` };
+      XLSX.utils.book_append_sheet(wb, wsWallets, "Wallets");
+
+      // Sheet 4: AP_AR_Sync (with live formula for Remaining Balance)
+      const bills = getApBills();
+      const apData = [
+        ["Date", "AP Bill", "Category", "Total AP (IDR)", "AR Deducted (IDR)", "Remaining Balance (IDR)", "Status"]
+      ];
+      bills.forEach((b, i) => {
+        const r = 2 + i;
+        apData.push([
+          b.date,
+          b.description,
+          b.category,
+          b.total,
+          b.paid,
+          { f: `MAX(0,D${r}-E${r})` },
+          b.status
+        ]);
+      });
+      const lastApRow = Math.max(2, 1 + bills.length);
+      if (bills.length) {
+        apData.push([
+          "TOTAL",
+          "",
+          "",
+          { f: `SUM(D2:D${lastApRow})` },
+          { f: `SUM(E2:E${lastApRow})` },
+          { f: `SUM(F2:F${lastApRow})` },
+          ""
+        ]);
+      }
+      const wsAp = XLSX.utils.aoa_to_sheet(apData);
+      wsAp["!cols"] = [{ wch: 12 }, { wch: 26 }, { wch: 22 }, { wch: 16 }, { wch: 16 }, { wch: 22 }, { wch: 12 }];
+      for (let r = 2; r <= lastApRow + (bills.length ? 1 : 0); r++) {
+        ["D", "E", "F"].forEach(col => {
+          if (wsAp[col + r]) wsAp[col + r].z = '#,##0';
+        });
+      }
+      wsAp["!autofilter"] = { ref: `A1:G${lastApRow}` };
+      XLSX.utils.book_append_sheet(wb, wsAp, "AP_AR_Sync");
+
+      const filename = `bussola-report-${new Date().toISOString().slice(0, 10)}.xlsx`;
+      XLSX.writeFile(wb, filename);
+      toast("Excel report (.xlsx) downloaded.");
+    }
+
+
+    /* ========= SETUP ========= */
+    function renderSetup() {
+      document.getElementById("profName").value = state.profile.name || "";
+      document.getElementById("profEmail").value = state.profile.email || "";
+      document.getElementById("pwChangeError").classList.add("hidden");
+    }
+    document.getElementById("profileForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.profile.name = document.getElementById("profName").value.trim() || "Bussola User";
+      state.profile.email = document.getElementById("profEmail").value.trim();
+      syncToCloud(); renderAll(); toast("Profile saved.");
+    });
+
+    document.getElementById("changePasswordForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById("pwChangeError");
+      const btn = document.getElementById("changePwBtn");
+      const newPassword = document.getElementById("newPasswordInput").value;
+      const confirmPassword = document.getElementById("confirmPasswordInput").value;
+
+      errBox.classList.add("hidden");
+      if (isDemoMode || !sb || !activeUser || String(activeUser.id || "").startsWith("local_")) {
+        errBox.textContent = "Change Password requires an active Supabase Auth session.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      if (!newPassword || newPassword.length < 6) {
+        errBox.textContent = "New password must be at least 6 characters.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      if (newPassword !== confirmPassword) {
+        errBox.textContent = "Password confirmation does not match.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Updating...";
+      try {
+        const { error } = await sb.auth.updateUser({ password: newPassword });
+        if (error) throw error;
+        document.getElementById("newPasswordInput").value = "";
+        document.getElementById("confirmPasswordInput").value = "";
+        toast("Password updated in Supabase Auth.");
+      } catch (err) {
+        errBox.textContent = err.message || "Failed to update password.";
+        errBox.classList.remove("hidden");
+        toast(err.message || "Failed to update password.", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Update Password";
+      }
+    });
+
+    function confirmClearSampleData() {
+      const sampleCount = (state.transactions || []).filter(t => String(t.id || "").startsWith("seed_")).length;
+      if (!sampleCount) {
+        toast("No sample data left to clear.");
+        return;
+      }
+      openConfirm("Clear Sample Data", `Remove ${sampleCount} default sample transactions so you can start fresh? Your real transactions and wallets will be kept.`, () => {
+        state.transactions = state.transactions.filter(t => !String(t.id || "").startsWith("seed_"));
+        syncToCloud(); renderAll(); toast("Sample data cleared. Ready to start fresh!");
+      });
+    }
+    function confirmResetTransactions() {
+      openConfirm("Reset All Transactions", "This will clear all recorded transactions and set totals to IDR 0. Wallets will be kept.", () => {
+        state.transactions = []; syncToCloud(); renderAll(); toast("All transactions have been reset to 0.");
+      });
+    }
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `bussola-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+      toast("Backup JSON downloaded.");
+    }
+    function importBackupJSON(e) {
+      const file = e.target.files && e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          if (Array.isArray(parsed.wallets) && Array.isArray(parsed.transactions)) {
+            state = normalizeState(parsed, activeUser?.email || "");
+            syncToCloud(); renderAll(); toast("Backup restored.");
+          } else toast("Invalid backup format.", "error");
+        } catch { toast("Invalid JSON file.", "error"); }
+      };
+      reader.readAsText(file); e.target.value = "";
+    }
+
+    /* ========= BOOT ========= */
+    window.addEventListener("load", async () => {
+      applyTheme();
+      toggleBankField();
+      initSupabase();
+      if (sb) {
+        const { data } = await sb.auth.getSession();
+        if (data && data.session && data.session.user) {
+          isDemoMode = false;
+          activeUser = data.session.user;
+          await pullFromCloud();
+          enterApp();
+          return;
+        }
+      }
+      updateDemoBanner();
+      document.getElementById("authScreen").classList.remove("hidden");
+      document.getElementById("appShell").classList.add("hidden");
+    });
+  </script>
+</body>
+</html>
