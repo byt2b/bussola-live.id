@@ -2762,7 +2762,6 @@ summaryData.push([
       XLSX.utils.book_append_sheet(wb, wsWallets, "Wallets");
 
       // Sheet 4: AP_AR_Sync (with live formula for Remaining Balance)
-      bills = getApBills();
       const apData = [
         ["Date", "AP Bill", "Category", "Total AP (IDR)", "AR Deducted (IDR)", "Remaining Balance (IDR)", "Status"]
       ];
