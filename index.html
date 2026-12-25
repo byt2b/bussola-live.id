@@ -2632,6 +2632,7 @@
 
       // Sheet 1: Summary (with live Excel formulas referencing Transactions)
       const months = getRecentMonths(6);
+      const bills = getApBills();
         const activeYm = state.activeMonth || currentMonthStr();
 const curS = getMonthSummary(activeYm);
 const [ay, am] = activeYm.split("-").map(Number);
