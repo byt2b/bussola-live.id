@@ -2579,21 +2579,47 @@
     }
 
     function exportDashboardPDF() {
-      const ym = state.activeMonth || currentMonthStr();
-      const meta = document.getElementById("printPdfMeta");
-      if (meta) {
-        meta.textContent = `Period: ${ym}  |  Generated: ${new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}  |  Account: ${state.profile.name || "Bussola User"}`;
-      }
-      renderDashboard();
-      document.body.classList.add("print-dashboard");
-      setTimeout(() => {
-        window.print();
-        setTimeout(() => {
-          document.body.classList.remove("print-dashboard");
-          if (currentPage === "reports") renderReports();
-        }, 300);
-      }, 250);
-    }
+  const ym = state.activeMonth || currentMonthStr();
+  const meta = document.getElementById("printPdfMeta");
+  if (meta) {
+    meta.textContent = `Period: ${ym}  |  Generated: ${new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}  |  Account: ${state.profile.name || "Bussola User"}`;
+  }
+  renderDashboard();
+
+  const printImgs = [];
+  const canvasIds = ["donutChart", "trendChart", "monthlyAnalyticsChart"];
+  canvasIds.forEach((id) => {
+    const cvs = document.getElementById(id);
+    if (!cvs) return;
+    try {
+      const img = document.createElement("img");
+      img.src = cvs.toDataURL("image/png", 1.0);
+      img.alt = id;
+      img.className = "print-chart-snapshot";
+      img.style.cssText = "width:100%;height:100%;object-fit:contain;display:block;";
+      cvs.style.display = "none";
+      cvs.parentElement.appendChild(img);
+      printImgs.push({ cvs, img });
+    } catch (_) {}
+  });
+
+  document.body.classList.add("print-dashboard");
+
+  const cleanup = () => {
+    printImgs.forEach(({ cvs, img }) => {
+      img.remove();
+      cvs.style.display = "";
+    });
+    document.body.classList.remove("print-dashboard");
+    if (currentPage === "reports") renderReports();
+  };
+
+  window.addEventListener("afterprint", cleanup, { once: true });
+  setTimeout(() => {
+    window.print();
+    setTimeout(cleanup, 1200);
+  }, 200);
+}
 
     function exportReportsExcel() {
       if (typeof XLSX === "undefined") {
@@ -2607,33 +2633,69 @@
       // Sheet 1: Summary (with live Excel formulas referencing Transactions)
       const months = getRecentMonths(6);
       const summaryData = [
-        ["Bussola Financial Planner — 6-Month Summary"],
-        ["Generated", new Date().toISOString().slice(0, 10)],
-        [],
-        ["Month", "Income (IDR)", "Expenses (IDR)", "Investments (IDR)", "Debt Payments (IDR)", "Net Balance (IDR)"]
-      ];
-      months.forEach((m, i) => {
-        const s = getMonthSummary(m.ym);
-        const r = 5 + i;
-        summaryData.push([
-          `${m.label} (${m.ym})`,
-          s.income,
-          s.expenses,
-          s.investments,
-          s.debt,
-          { f: `B${r}-C${r}` }
-        ]);
-      });
-      const lastSumRow = 4 + months.length;
-      summaryData.push([
-        "TOTAL",
-        { f: `SUM(B5:B${lastSumRow})` },
-        { f: `SUM(C5:C${lastSumRow})` },
-        { f: `SUM(D5:D${lastSumRow})` },
-        { f: `SUM(E5:E${lastSumRow})` },
-        { f: `SUM(F5:F${lastSumRow})` }
-      ]);
-      const wsSummary = XLSX.utils.aoa_to_sheet(summaryData);
+        const activeYm = state.activeMonth || currentMonthStr();
+const curS = getMonthSummary(activeYm);
+const [ay, am] = activeYm.split("-").map(Number);
+const prevDate = new Date(ay, (am || 1) - 2, 1);
+const prevYm = prevDate.getFullYear() + "-" + String(prevDate.getMonth() + 1).padStart(2, "0");
+const prevS = getMonthSummary(prevYm);
+
+const goalTarget = Number(state.monthlyGoal || 0);
+const goalPct = goalTarget > 0 ? Math.min(100, (curS.savings / goalTarget) * 100) : 0;
+const savingsRate = curS.income > 0 ? (curS.remaining / curS.income) * 100 : 0;
+const momExpPct = prevS.expenses > 0 ? ((curS.expenses - prevS.expenses) / prevS.expenses) * 100 : 0;
+const totalWalletBal = state.wallets.reduce((sum, w) => sum + getWalletBalance(w.id), 0);
+const totalApRem = bills.reduce((sum, b) => sum + b.remaining, 0);
+
+const summaryData = [
+  ["Bussola Financial Planner — Detailed Executive Summary"],
+  ["Active Period", activeYm, "Account", state.profile.name || "Bussola User", "Generated", new Date().toISOString().slice(0, 10)],
+  [],
+  ["ACTIVE MONTH KPIs", "Amount (IDR)", "Notes / Ratio"],
+  ["Total Income", curS.income, `MoM vs ${prevYm}: ${prevS.income ? (((curS.income - prevS.income) / prevS.income) * 100).toFixed(1) + "%" : "N/A"}`],
+  ["Total Expenses", curS.expenses, `MoM vs ${prevYm}: ${prevS.expenses ? momExpPct.toFixed(1) + "%" : "N/A"}`],
+  ["Total Savings (Net)", curS.remaining, `Savings Rate: ${savingsRate.toFixed(1)}%`],
+  ["Total Investments", curS.investments, curS.expenses ? `${((curS.investments / curS.expenses) * 100).toFixed(1)}% of expenses` : "0.0%"],
+  ["Total Debt Payments", curS.debt, curS.expenses ? `${((curS.debt / curS.expenses) * 100).toFixed(1)}% of expenses` : "0.0%"],
+  ["Total Wallets Balance", totalWalletBal, `${state.wallets.length} active wallet(s)`],
+  ["Remaining AP Bills", totalApRem, `${bills.filter(b => b.status !== "Paid").length} unpaid/partial bill(s)`],
+  ["Monthly Savings Goal", goalTarget, goalTarget > 0 ? `Achieved: ${goalPct.toFixed(1)}%` : "No target set"],
+  [],
+  ["EXPENSES BY CATEGORY (ACTIVE MONTH)", "Amount (IDR)", "Share (%)"],
+  ...(Object.entries(curS.expByCat).sort((a, b) => b[1] - a[1]).length
+    ? Object.entries(curS.expByCat)
+        .sort((a, b) => b[1] - a[1])
+        .map(([cat, amt]) => [cat, amt, curS.expenses > 0 ? Number(((amt / curS.expenses) * 100).toFixed(1)) : 0])
+    : [["No expenses", 0, 0]]),
+  [],
+  ["6-MONTH TREND", "Income (IDR)", "Expenses (IDR)", "Investments (IDR)", "Debt Payments (IDR)", "Net Balance (IDR)"]
+];
+
+const trendStartRow = summaryData.length + 1;
+months.forEach((m, i) => {
+  const s = getMonthSummary(m.ym);
+  const r = trendStartRow + i;
+  summaryData.push([
+    `${m.label} (${m.ym})`,
+    s.income,
+    s.expenses,
+    s.investments,
+    s.debt,
+    { f: `B${r}-C${r}` }
+  ]);
+});
+const trendEndRow = trendStartRow + months.length - 1;
+const lastSumRow = trendEndRow;
+const trendTotalRow = trendEndRow + 1;
+summaryData.push([
+  "TOTAL (6M)",
+  { f: `SUM(B${trendStartRow}:B${trendEndRow})` },
+  { f: `SUM(C${trendStartRow}:C${trendEndRow})` },
+  { f: `SUM(D${trendStartRow}:D${trendEndRow})` },
+  { f: `SUM(E${trendStartRow}:E${trendEndRow})` },
+  { f: `SUM(F${trendStartRow}:F${trendEndRow})` }
+]);
+        const wsSummary = XLSX.utils.aoa_to_sheet(summaryData);
       wsSummary["!cols"] = [{ wch: 20 }, { wch: 16 }, { wch: 16 }, { wch: 18 }, { wch: 18 }, { wch: 18 }];
       for (let r = 5; r <= lastSumRow + 1; r++) {
         ["B", "C", "D", "E", "F"].forEach(col => {
